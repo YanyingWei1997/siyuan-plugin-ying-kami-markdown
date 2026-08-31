@@ -68,7 +68,7 @@ html.ying-kami-markdown-enabled {
   --kami-code-purple: #bb9af7;
   --kami-code-orange: #ff9e64;
   --kami-body: "LXGW WenKai", "霞鹜文楷", "PingFang SC", "Songti SC", serif;
-  --kami-ui: var(--kami-body);
+  --kami-ui: "Inter Variable", Inter, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
   --kami-mono: "Maple Mono NF CN", "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Monaco, monospace;
 }
 
@@ -105,71 +105,63 @@ html.ying-kami-markdown-enabled .protyle-title {
 
 html.ying-kami-markdown-enabled .protyle-title__input {
   color: var(--kami-ink);
-  font-family: var(--kami-body) !important;
-  font-size: 2.25rem;
+  font-family: "Kami Title", "上图东观体", var(--kami-body) !important;
+  font-size: 38.25px;
   font-weight: 400;
   line-height: 1.28;
   letter-spacing: 0;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h1, .b3-typography h1) {
-  color: var(--kami-blue);
-  font-family: var(--kami-body) !important;
-  font-size: 2.25rem;
+  color: var(--kami-ink);
+  font-family: "Kami Title", "上图东观体", var(--kami-body) !important;
+  font-size: 38.25px;
   font-weight: 400;
   line-height: 1.28;
-  margin: 0 0 2.7rem;
-  padding: 0 0 0.85rem;
+  margin: 0 0 45.9px;
+  padding: 0 0 14.45px;
   border-bottom: 1px solid var(--kami-rule-strong);
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h2, .b3-typography h2) {
   color: var(--kami-blue);
-  font-family: var(--kami-body) !important;
-  font-size: 1.56rem;
+  font-family: "Kami Section", "汇迹正楷", var(--kami-body) !important;
+  font-size: 26.52px;
   font-weight: 400;
   line-height: 1.46;
-  margin: 3rem 0 1rem;
-  padding: 0 0 0.46rem;
+  margin: 51px 0 17px;
+  padding: 0 0 7.82px;
   border-bottom: 1px solid var(--kami-rule-strong);
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h3, .b3-typography h3) {
-  color: var(--kami-blue);
-  font-family: var(--kami-body) !important;
-  font-size: 1.22rem;
+  color: var(--kami-blue-ink);
+  font-family: "演示魁本楷", var(--kami-body) !important;
+  font-size: 20.74px;
   font-weight: 400;
   line-height: 1.52;
-  margin: 2.65rem 0 0.9rem;
+  margin: 45.05px 0 15.3px;
   font-synthesis: none;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h4, .b3-typography h4) {
-  color: var(--kami-blue);
-  font-family: var(--kami-body) !important;
-  font-size: 1.06rem;
-  font-weight: 600;
+  color: #3e5157;
+  font-family: "Kami Minor", "汇迹正楷", var(--kami-body) !important;
+  font-size: 17.51px;
+  font-weight: 400;
   line-height: 1.48;
-  margin: 2rem 0 0.66rem;
-  padding-left: 0.62rem;
-  border-left: 2px solid rgba(41, 67, 77, 0.56);
+  margin: 34px 0 11.22px;
+  padding-left: 9.52px;
+  border-left: 1px solid rgba(41, 67, 77, 0.38);
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h5, .protyle-wysiwyg .h6, .b3-typography h5, .b3-typography h6) {
-  color: var(--kami-blue);
-  font-family: var(--kami-body) !important;
+  color: var(--kami-muted);
+  font-family: var(--kami-ui) !important;
+  font-size: 14.28px;
+  font-weight: 650;
   line-height: 1.45;
-  margin: 1.7rem 0 0.56rem;
-}
-
-html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h5, .b3-typography h5) {
-  font-size: 1.06em;
-  font-weight: 600;
-}
-
-html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h6, .b3-typography h6) {
-  font-size: 1em;
-  font-weight: 500;
+  margin: 28.9px 0 9.52px;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg strong, .protyle-wysiwyg span[data-type~="strong"], .b3-typography strong) {

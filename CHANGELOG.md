@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Restore Typora's exact H1–H6 font families, 17px-root size scale, weights, colors, rules and spacing in the SiYuan adapter.
+- Return level-four headings to regular CooperZhengKai with a one-pixel guide rule, and render level-five and level-six headings as smaller muted UI labels.
+
 ## 0.1.11
 
 - Keep the native full-code copy action visible in the upper-right corner of every editable code block.
