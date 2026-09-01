@@ -1,4 +1,4 @@
-# YING Kami Markdown 0.1.0
+# Kami Markdown 0.1.0
 
 ## Goal
 

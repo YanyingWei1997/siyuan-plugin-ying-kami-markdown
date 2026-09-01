@@ -1,4 +1,4 @@
-# YING Kami Markdown 样式
+# Kami Markdown 样式
 
 本插件把本机 Typora 的 `kami-work-notes.css` 直接适配到思源 Markdown 所见即所得编辑区。原始 CSS 以只读参考副本保存在 `assets/kami-work-notes.typora.css`，其 SHA-256 为：
 

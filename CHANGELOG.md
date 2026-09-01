@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.12
 
 - Restore Typora's exact H1–H6 font families, 17px-root size scale, weights, colors, rules and spacing in the SiYuan adapter.
 - Return level-four headings to regular CooperZhengKai with a one-pixel guide rule, and render level-five and level-six headings as smaller muted UI labels.
+- Shorten the user-facing plugin label to Kami Markdown while preserving the internal plugin ID for upgrade compatibility.
 
 ## 0.1.11
 

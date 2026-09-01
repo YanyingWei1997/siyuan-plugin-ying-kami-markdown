@@ -2,12 +2,12 @@
   "name": "siyuan-plugin-ying-kami-markdown",
   "author": "YanyingWei1997",
   "url": "https://github.com/YanyingWei1997/siyuan-plugin-ying-kami-markdown",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "minAppVersion": "3.7.0",
   "backends": ["all"],
   "frontends": ["all"],
   "disabledInPublish": false,
-  "displayName": {"default": "YING Kami Markdown", "zh-CN": "YING Kami Markdown 样式"},
+  "displayName": {"default": "Kami Markdown", "zh-CN": "Kami Markdown 样式"},
   "description": {
     "default": "A Chinese-first SiYuan Markdown style with Typora-matched heading typography, LXGW WenKai body text, white paper, capsule tags and an Esther-inspired macOS code panel.",
     "zh-CN": "中文优先的思源 Markdown 样式：匹配 Typora 的标题字体层级、霞鹜文楷正文、纯白纸面、胶囊 Tag 与 Esther 风格 macOS 代码框。"
