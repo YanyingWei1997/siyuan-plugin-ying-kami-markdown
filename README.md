@@ -1,15 +1,26 @@
-# Kami Markdown
+# Kami Markdown & 12 Typora Themes (`siyuan-plugin-ying-kami-markdown`)
 
-This plugin adapts the local Typora `kami-work-notes.css` directly to SiYuan's WYSIWYG Markdown DOM. The source CSS is preserved unchanged at `assets/kami-work-notes.typora.css` with SHA-256 `d66237ba0ef1aadbd1d0fb5a07dc822ffe6915145e074d3b3ac63461e2c5674c`.
+**English** | [简体中文](./README.zh-CN.md)
 
-The main paper background changes from Kami's `#fff8ed` to white. Scoped body text uses LXGW WenKai, while heading families, sizes, weights, colors, rules and spacing retain the Typora hierarchy. The adapter also removes SiYuan's inherited second blockquote bar, uses white/neutral table surfaces, and intentionally omits the red-circle annotation mapping. SiYuan's official daylight shell is not restyled.
+Bring **12 classic Typora Markdown themes**, **13 curated color palettes**, and **8 CJK/Latin editorial typography stacks** directly into **SiYuan Note (3.7+)** — with **theme-synced code blocks** (light Winter-is-Coming / Claude Stone / GitHub / Vue / Bear / LaTeX / Newsprint and dark macOS windows automatically follow your active Typora theme) and an instant **`⌥⌘M`** live switcher.
 
-The writing surface uses a responsive column capped at 1180px, with safe gutters on narrower windows. Inline code is rendered as a flat, shadow-free label.
+> Seamlessly syncs theme palette and typography preferences with the companion workbench plugin [siyuan-theme (`siyuan-plugin-carrot-home`)](https://github.com/YanyingWei1997/siyuan-theme).
 
-Headings use Typora's mixed-family hierarchy: STDongGuanTi for level one, CooperZhengKai for levels two and four, YanShi KuiBenKai for level three, and the Inter/PingFang UI stack for levels five and six. Because SiYuan uses a 16px root while Typora computes these headings from a 17px root, the adapter uses equivalent pixel values to preserve the rendered scale. Level four uses regular weight and a one-pixel guide rule; levels five and six are smaller, muted and unruled. The editor canvas and print output are fixed to pure white.
+![12 Classic Typora Themes Preview](./docs/screenshots/typora-themes-grid.png)
 
-Fenced code retains its macOS window treatment while using larger, heavier monospace text and the purple, blue, green and orange code-panel palette from Esther Design System. A persistent upper-right action copies the complete code block, and Markdown-fence tokens remain readable on the dark panel.
+## Highlights
 
-Inline formulas are unframed. Display formulas are numbered sequentially within each document, with the number aligned to the right.
+- **12 Classic Typora Layouts**: `Lapis`, `Phycat`, `OrangeHeart`, `Vue`, `Pie`, `GitHub`, `Bear`, `Drake`, `Academic / LaTeX`, `Newsprint`, `VLOOK`, and `Claude Minimal`.
+- **13 Editorial Color Palettes**: Typora Lapis Blue, Claude Desktop, Claude Oat, Flexoki Pine, 404 Indigo, Apple Notes Amber, Notion Classic, Linear Violet, Feishu Blue, Kyoto Moss, Rose Editorial, Warm Press, and Swiss Slate.
+- **8 Typography Presets**: Charter + Source Han Serif CN (default), Inter + PingFang Sans, Noto Serif, Zhongsong Academic, LXGW WenKai Screen, Kuiben Kai, and Feishu Sans (graceful system fallback, zero bundled font bloat).
+- **Theme-Synced Code Blocks & Math**: Code block surfaces and syntax themes follow the selected Typora layout automatically; inline formulas stay frameless while display equations auto-number cleanly on the right.
+- **Plugin-Safe Styling**: Keeps SiYuan docks, third-party popovers, and tooltips intact; disabling the plugin immediately restores SiYuan's default styles without touching your notes.
 
-Inline tags use a translucent pale-blue capsule, deep-blue text and a fine outline with a restrained hover state.
+## Installation
+
+1. Install directly from SiYuan **Settings → Bazaar → Plugins** (search **`Kami Markdown`**), or download `package.zip` from [GitHub Releases](https://github.com/YanyingWei1997/siyuan-plugin-ying-kami-markdown/releases).
+2. Press **`⌥⌘M`** (or click the top-bar palette button) to switch Typora theme, palette, and font live.
+
+## License
+
+[MIT](./LICENSE)

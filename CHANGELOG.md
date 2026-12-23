@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Expand to **12 classic Typora Markdown themes** (`Lapis`, `Phycat`, `OrangeHeart`, `Vue`, `Pie`, `GitHub`, `Bear`, `Drake`, `Academic / LaTeX`, `Newsprint`, `VLOOK`, and `Claude Minimal`).
+- Add **13 editorial color palettes** (including Claude Desktop default & Typora Lapis Blue) and **8 CJK/Latin typography stacks** with live `⌥⌘M` switcher dialog.
+- Automatically synchronize code block framing and syntax style with the active Typora theme (removing redundant manual code-theme toggling).
+- Add real-time theme preference sync with companion workbench plugin `siyuan-plugin-carrot-home` and harden shell rules against third-party plugin interference.
+
 ## 0.1.12
 
 - Restore Typora's exact H1–H6 font families, 17px-root size scale, weights, colors, rules and spacing in the SiYuan adapter.

@@ -1,171 +1,721 @@
 /*
- * SiYuan selector adapter for the preserved Typora Kami source.
- * Source: assets/kami-work-notes.typora.css (kept byte-for-byte unchanged).
- * Visual exception requested by the user: --kami-paper is white, not #fff8ed.
- * Scope: Markdown/Protyle only. No shell, toolbar, dock, dialog or file-tree rules.
+ * YING Kami Editorial Markdown for SiYuan — 12×8 Claude Desktop & Editorial Palette Studio (v4.0)
+ *   - 12 Curated Desktop & Editorial Palettes (data-kami-palette):
+ *       claude-desktop (default) | claude-oat | flexoki-pine | indigo-404 | apple-notes |
+ *       notion-classic | linear-violet | feishu-blue | kyoto-moss | rose-editorial | warm-press | swiss-slate
+ *   - 8 Curated CJK + Latin Typography Pairings (data-kami-font):
+ *       claude-serif (default) | claude-sans | dongguan-pingfang | noto-serif |
+ *       dongguan-zhongsong | wenkai-screen | kuiben-noto | feishu-sans
+ *   - Authentic macOS Window Code Blocks (data-kami-code):
+ *       macos-dark (default) | macos-light
+ *   - 100% SiYuan 3.5+ native rich-title alignment (0px drift, zero third-party dock interference).
  */
 
 @font-face {
   font-family: "Kami Title";
-  src: local("STDongGuanTi"), local("上图东观体");
+  font-weight: 400;
+  src: local("STDongGuanTi"), local("上图东观体 常规"), local("上图东观体");
   unicode-range: U+2E80-2EFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 
 @font-face {
   font-family: "Kami Title";
-  src: local("Montserrat");
+  font-weight: 700;
+  src: local("STDongGuanTi Bld"), local("STDongGuanTi-Bld"), local("上图东观体 粗体"), local("STDongGuanTi");
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Kami Title";
+  font-weight: 400 800;
+  src: local("Inter Variable"), local("Inter"), local("Montserrat");
   unicode-range: U+0000-02AF, U+2000-2E7F;
 }
 
 @font-face {
   font-family: "Kami Section";
+  font-weight: 400 700;
   src: local("CooperZhengKai"), local("汇迹正楷");
   unicode-range: U+2E80-2EFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 
 @font-face {
   font-family: "Kami Section";
-  src: local("Montserrat");
+  font-weight: 400 700;
+  src: local("Inter Variable"), local("Inter"), local("Montserrat");
   unicode-range: U+0000-02AF, U+2000-2E7F;
 }
 
-@font-face {
-  font-family: "Kami Minor";
-  src: local("CooperZhengKai"), local("汇迹正楷");
-  unicode-range: U+2E80-2EFF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
-}
-
-@font-face {
-  font-family: "Kami Minor";
-  src: local("Inter Variable"), local("Inter");
-  unicode-range: U+0000-02AF, U+2000-2E7F;
-}
-
+/* ==========================================================================
+   BASE DEFAULTS (Palette 1: Claude Desktop · 典雅赤陶 | Font 1: Claude 典雅书刊衬线)
+   Authentic Anthropic Claude Desktop design language:
+     #FFFFFF crisp document canvas · #F5F4EF whisper stone shell · #141413 carbon ink · #C96442 terracotta clay
+   ========================================================================== */
 html.ying-kami-markdown-enabled {
-  --kami-reading-width: 1180px;
-  --kami-reading-inset: clamp(40px, 6vw, 88px);
+  /* Default: Claude Desktop Light */
   --kami-paper: #ffffff;
-  --kami-paper-raised: #fffaf2;
-  --kami-paper-tint: #fff3dc;
-  --kami-ink: #0a0a0a;
-  --kami-warm: #2c2c2c;
-  --kami-muted: #6e6a64;
-  --kami-rule: #eadfce;
-  --kami-rule-strong: #ddc9ab;
-  --kami-blue: #065279;
-  --kami-blue-ink: #29434d;
-  --kami-blue-soft: #e3f0f4;
-  --kami-amber: #fbc024;
-  --kami-red: #e84a5f;
-  --kami-dark-panel: #1a1b26;
+  --kami-paper-raised: #f5f4ef;
+  --kami-paper-tint: #eceae2;
+  --kami-rule: #e6e4dc;
+  --kami-rule-strong: #d3d0c5;
+
+  --kami-ink: #141413;
+  --kami-body-ink: #262624;
+  --kami-warm: #535146;
+  --kami-muted: #7e7c74;
+
+  --kami-accent: #c96442;
+  --kami-accent-deep: #a84b2c;
+  --kami-accent-soft: rgba(201, 100, 66, 0.09);
+  --kami-accent-border: rgba(201, 100, 66, 0.28);
+
+  --kami-bronze: #c96442;
+  --kami-bronze-soft: rgba(201, 100, 66, 0.10);
+  --kami-bronze-border: rgba(201, 100, 66, 0.30);
+  --kami-mark: rgba(242, 201, 114, 0.38);
+
+  /* Light code tokens (used when data-kami-code="macos-light") */
+  --kami-code-bg: #f6f5f0;
+  --kami-code-chrome: #eeece4;
+  --kami-code-border: #e3e0d6;
+  --kami-code-text: #1f1e1b;
+  --kami-code-muted: #7e7c74;
+  --kami-code-keyword: #b54d2b;
+  --kami-code-string: #3a6b4c;
+  --kami-code-number: #8c5832;
+  --kami-code-func: #2b5a84;
+  --kami-code-type: #6941c6;
+
+  /* Default Typography: Claude Desktop Editorial Serif (Charter / Source Han Serif CN) */
+  --kami-title-font: Charter, Georgia, "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", serif;
+  --kami-h2-font: Charter, Georgia, "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", serif;
+  --kami-body: Charter, Georgia, "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  --kami-ui: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --kami-mono: "Maple Mono NF CN", "SF Mono", "JetBrains Mono", Menlo, Monaco, monospace;
+  --kami-body-size: 16.5px;
+  --kami-body-lh: 1.82;
+}
+
+/* ==========================================================================
+   12 CURATED DESKTOP & EDITORIAL PALETTES (data-kami-palette)
+   ========================================================================== */
+
+/* Palette 2: Claude 燕麦暖纸 (Claude Desktop Alabaster #FAF9F5) */
+html.ying-kami-markdown-enabled[data-kami-palette="claude-oat"] {
+  --kami-paper: #faf9f5;
+  --kami-paper-raised: #f2f0e8;
+  --kami-paper-tint: #e9e6dc;
+  --kami-rule: #e4e1d6;
+  --kami-rule-strong: #cfcbc0;
+  --kami-ink: #141413;
+  --kami-body-ink: #2a2926;
+  --kami-warm: #535146;
+  --kami-muted: #7e7c74;
+  --kami-accent: #c96442;
+  --kami-accent-deep: #a84b2c;
+  --kami-accent-soft: rgba(201, 100, 66, 0.10);
+  --kami-accent-border: rgba(201, 100, 66, 0.30);
+  --kami-bronze: #c96442;
+}
+
+/* Palette 3: 松青素白 (Flexoki Pine on Pure White) */
+html.ying-kami-markdown-enabled[data-kami-palette="flexoki-pine"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f5f6f8;
+  --kami-paper-tint: #edf0f4;
+  --kami-rule: #e6e8ec;
+  --kami-rule-strong: #d5d9e2;
+  --kami-ink: #1f2329;
+  --kami-body-ink: #2c313a;
+  --kami-warm: #4b5563;
+  --kami-muted: #767d89;
+  --kami-accent: #2f5d50;
+  --kami-accent-deep: #1f453b;
+  --kami-accent-soft: rgba(47, 93, 80, 0.085);
+  --kami-accent-border: rgba(47, 93, 80, 0.28);
+  --kami-bronze: #2f5d50;
+  --kami-mark: rgba(251, 192, 36, 0.30);
+  --kami-code-keyword: #2f5d50;
+  --kami-code-string: #7a5828;
+}
+
+/* Palette 4: 404 书斋青黛 (404NotBoring × Typora Lapis) */
+html.ying-kami-markdown-enabled[data-kami-palette="indigo-404"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f5f6f8;
+  --kami-paper-tint: #edf2f6;
+  --kami-rule: #e5e9ef;
+  --kami-rule-strong: #cfd6e0;
+  --kami-ink: #1a242e;
+  --kami-body-ink: #2c3742;
+  --kami-warm: #4b5865;
+  --kami-muted: #76828e;
+  --kami-accent: #065279;
+  --kami-accent-deep: #043e5c;
+  --kami-accent-soft: rgba(6, 82, 121, 0.085);
+  --kami-accent-border: rgba(6, 82, 121, 0.28);
+  --kami-bronze: #d99b1e;
+  --kami-mark: rgba(251, 192, 36, 0.34);
+  --kami-code-bg: #f6f8fa;
+  --kami-code-chrome: #eef1f5;
+  --kami-code-border: #dfe4ec;
+  --kami-code-keyword: #065279;
+  --kami-code-string: #96651c;
+}
+
+/* Palette 5: Apple Notes 极简琥珀 */
+html.ying-kami-markdown-enabled[data-kami-palette="apple-notes"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f5f5f7;
+  --kami-paper-tint: #ebebef;
+  --kami-rule: #e5e5ea;
+  --kami-rule-strong: #d1d1d6;
+  --kami-ink: #1d1d1f;
+  --kami-body-ink: #2c2c2e;
+  --kami-warm: #636366;
+  --kami-muted: #8e8e93;
+  --kami-accent: #c98a1a;
+  --kami-accent-deep: #a36c0c;
+  --kami-accent-soft: rgba(201, 138, 26, 0.10);
+  --kami-accent-border: rgba(201, 138, 26, 0.30);
+  --kami-bronze: #c98a1a;
+  --kami-mark: rgba(255, 214, 10, 0.32);
+}
+
+/* Palette 6: Notion 经典石墨 */
+html.ying-kami-markdown-enabled[data-kami-palette="notion-classic"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f7f7f5;
+  --kami-paper-tint: #efefec;
+  --kami-rule: #e9e9e7;
+  --kami-rule-strong: #d3d3cf;
+  --kami-ink: #37352f;
+  --kami-body-ink: #37352f;
+  --kami-warm: #6f6e69;
+  --kami-muted: #9b9a97;
+  --kami-accent: #2f3437;
+  --kami-accent-deep: #191919;
+  --kami-accent-soft: rgba(55, 53, 47, 0.08);
+  --kami-accent-border: rgba(55, 53, 47, 0.24);
+  --kami-bronze: #787774;
+  --kami-mark: rgba(251, 243, 219, 0.92);
+}
+
+/* Palette 7: Linear 极简暮紫 */
+html.ying-kami-markdown-enabled[data-kami-palette="linear-violet"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f6f7f9;
+  --kami-paper-tint: #eceef4;
+  --kami-rule: #e4e6ee;
+  --kami-rule-strong: #cfd3e2;
+  --kami-ink: #18181b;
+  --kami-body-ink: #27272a;
+  --kami-warm: #52525b;
+  --kami-muted: #71717a;
+  --kami-accent: #5e6ad2;
+  --kami-accent-deep: #4752b8;
+  --kami-accent-soft: rgba(94, 106, 210, 0.09);
+  --kami-accent-border: rgba(94, 106, 210, 0.28);
+  --kami-bronze: #5e6ad2;
+  --kami-mark: rgba(165, 180, 252, 0.34);
+}
+
+/* Palette 8: 飞书云文档 */
+html.ying-kami-markdown-enabled[data-kami-palette="feishu-blue"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f5f6f7;
+  --kami-paper-tint: #eff0f1;
+  --kami-rule: #dee0e3;
+  --kami-rule-strong: #c9cdd4;
+  --kami-ink: #1f2329;
+  --kami-body-ink: #1f2329;
+  --kami-warm: #646a73;
+  --kami-muted: #8f959e;
+  --kami-accent: #3370ff;
+  --kami-accent-deep: #245bdb;
+  --kami-accent-soft: rgba(51, 112, 255, 0.085);
+  --kami-accent-border: rgba(51, 112, 255, 0.26);
+  --kami-bronze: #3370ff;
+  --kami-mark: rgba(255, 214, 102, 0.45);
+}
+
+/* Palette 9: 京都雾绿 (Tsundoku Botanical Moss) */
+html.ying-kami-markdown-enabled[data-kami-palette="kyoto-moss"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f4f7f5;
+  --kami-paper-tint: #ebf0ed;
+  --kami-rule: #e2e8e4;
+  --kami-rule-strong: #ccd6d0;
+  --kami-ink: #1b2820;
+  --kami-body-ink: #2c3a31;
+  --kami-warm: #4a5a4f;
+  --kami-muted: #708075;
+  --kami-accent: #38664e;
+  --kami-accent-deep: #254c38;
+  --kami-accent-soft: rgba(56, 102, 78, 0.095);
+  --kami-accent-border: rgba(56, 102, 78, 0.28);
+  --kami-bronze: #38664e;
+  --kami-mark: rgba(230, 200, 96, 0.30);
+}
+
+/* Palette 10: 玫瑰书笺 (Morandi Dusty Rose) */
+html.ying-kami-markdown-enabled[data-kami-palette="rose-editorial"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f8f5f6;
+  --kami-paper-tint: #f1eaec;
+  --kami-rule: #e9e0e3;
+  --kami-rule-strong: #d7c7cd;
+  --kami-ink: #261f22;
+  --kami-body-ink: #352c30;
+  --kami-warm: #62545a;
+  --kami-muted: #8b7b82;
+  --kami-accent: #a34e63;
+  --kami-accent-deep: #853a4d;
+  --kami-accent-soft: rgba(163, 78, 99, 0.09);
+  --kami-accent-border: rgba(163, 78, 99, 0.28);
+  --kami-bronze: #a34e63;
+  --kami-mark: rgba(244, 198, 208, 0.42);
+}
+
+/* Palette 11: 精装栗褐 (Warm Press Espresso) */
+html.ying-kami-markdown-enabled[data-kami-palette="warm-press"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f6f5f3;
+  --kami-paper-tint: #eeece8;
+  --kami-rule: #e6e3dd;
+  --kami-rule-strong: #d3cec5;
+  --kami-ink: #24211e;
+  --kami-body-ink: #35312c;
+  --kami-warm: #58524a;
+  --kami-muted: #7e7870;
+  --kami-accent: #8c5832;
+  --kami-accent-deep: #6e4223;
+  --kami-accent-soft: rgba(140, 88, 50, 0.095);
+  --kami-accent-border: rgba(140, 88, 50, 0.28);
+  --kami-bronze: #8c5832;
+  --kami-mark: rgba(226, 179, 88, 0.30);
+}
+
+/* Palette 12: 瑞士顶刊 (Prussian Slate) */
+html.ying-kami-markdown-enabled[data-kami-palette="swiss-slate"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f4f6f9;
+  --kami-paper-tint: #eaeef4;
+  --kami-rule: #e2e6ee;
+  --kami-rule-strong: #cbd2dc;
+  --kami-ink: #14181f;
+  --kami-body-ink: #272e3a;
+  --kami-warm: #4a5568;
+  --kami-muted: #718096;
+  --kami-accent: #2b4c7e;
+  --kami-accent-deep: #1d365c;
+  --kami-accent-soft: rgba(43, 76, 126, 0.09);
+  --kami-accent-border: rgba(43, 76, 126, 0.28);
+  --kami-bronze: #2b4c7e;
+  --kami-mark: rgba(250, 204, 21, 0.30);
+}
+
+/* Palette 13: Typora Lapis 青金石蓝 (YiNNx/typora-theme-lapis 原版配色 #4870AC) */
+html.ying-kami-markdown-enabled[data-kami-palette="typora-lapis"] {
+  --kami-paper: #ffffff;
+  --kami-paper-raised: #f6f8fb;
+  --kami-paper-tint: #edf2f8;
+  --kami-rule: #e2e8f0;
+  --kami-rule-strong: #c8d3e3;
+  --kami-ink: #1e293b;
+  --kami-body-ink: #334155;
+  --kami-warm: #475569;
+  --kami-muted: #7b8aa0;
+  --kami-accent: #4870ac;
+  --kami-accent-deep: #325589;
+  --kami-accent-soft: rgba(72, 112, 172, 0.095);
+  --kami-accent-border: rgba(72, 112, 172, 0.30);
+  --kami-bronze: #4870ac;
+  --kami-mark: rgba(254, 240, 138, 0.65);
+}
+
+/* Dark Mode Harmonized Tokens (Claude Dark Charcoal #21201D + Terracotta) */
+html[data-theme-mode="dark"].ying-kami-markdown-enabled {
+  --kami-paper: #21201d;
+  --kami-paper-raised: #292824;
+  --kami-paper-tint: #32302b;
+  --kami-rule: #3a3833;
+  --kami-rule-strong: #4d4a43;
+  --kami-ink: #eeeae1;
+  --kami-body-ink: #ddd8ce;
+  --kami-warm: #b5b0a4;
+  --kami-muted: #8a8579;
+  --kami-accent: #de7d5b;
+  --kami-accent-deep: #ea9476;
+  --kami-accent-soft: rgba(222, 125, 91, 0.14);
+  --kami-accent-border: rgba(222, 125, 91, 0.36);
+  --kami-bronze: #de7d5b;
+  --kami-bronze-soft: rgba(222, 125, 91, 0.14);
+  --kami-bronze-border: rgba(222, 125, 91, 0.40);
+  --kami-mark: rgba(222, 165, 91, 0.28);
+  --kami-code-bg: #1a1b26;
   --kami-code-chrome: #2d2d3a;
-  --kami-code-text: #a9b1d6;
-  --kami-code-muted: #7a83ab;
-  --kami-code-red: #f7768e;
-  --kami-code-blue: #7aa2f7;
+  --kami-code-border: #383948;
+  --kami-code-text: #d8dee9;
+  --kami-code-muted: #7f8798;
+  --kami-code-keyword: #bb9af7;
   --kami-code-string: #9ece6a;
-  --kami-code-green: #9ece6a;
-  --kami-code-purple: #bb9af7;
-  --kami-code-orange: #ff9e64;
-  --kami-body: "LXGW WenKai", "霞鹜文楷", "PingFang SC", "Songti SC", serif;
-  --kami-ui: "Inter Variable", Inter, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-  --kami-mono: "Maple Mono NF CN", "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Monaco, monospace;
+  --kami-code-number: #ff9e64;
+  --kami-code-func: #7aa2f7;
+  --kami-code-type: #e0af68;
+}
+
+/* ==========================================================================
+   8 CURATED TYPOGRAPHY PAIRINGS (data-kami-font)
+   ========================================================================== */
+
+/* Font 1 (Default): Claude 典雅书刊衬线 (Charter + Source Han Serif CN) */
+html.ying-kami-markdown-enabled[data-kami-font="claude-serif"] {
+  --kami-title-font: Charter, Georgia, "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", serif;
+  --kami-h2-font: Charter, Georgia, "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", serif;
+  --kami-body: Charter, Georgia, "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  --kami-body-size: 16.5px;
+  --kami-body-lh: 1.82;
+}
+
+/* Font 2: Claude 清雅无衬线 (Anthropic Sans — Inter + PingFang SC) */
+html.ying-kami-markdown-enabled[data-kami-font="claude-sans"] {
+  --kami-title-font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --kami-h2-font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --kami-body: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --kami-body-size: 15.8px;
+  --kami-body-lh: 1.78;
+}
+
+/* Font 3: 东观标题 + 苹方正文 */
+html.ying-kami-markdown-enabled[data-kami-font="dongguan-pingfang"] {
+  --kami-title-font: "Kami Title", "上图东观体", "Songti SC", serif;
+  --kami-h2-font: "Kami Title", "上图东观体", "PingFang SC", serif;
+  --kami-body: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
+  --kami-body-size: 16px;
+  --kami-body-lh: 1.82;
+}
+
+/* Font 4: 思源宋体全书刊 */
+html.ying-kami-markdown-enabled[data-kami-font="noto-serif"] {
+  --kami-title-font: "Inter Variable", "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", serif;
+  --kami-h2-font: "Inter Variable", "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", serif;
+  --kami-body: "Inter Variable", "Source Han Serif CN", "思源宋体 CN", "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  --kami-body-size: 16.5px;
+  --kami-body-lh: 1.90;
+}
+
+/* Font 5: 东观标宋 + 华文中宋 */
+html.ying-kami-markdown-enabled[data-kami-font="dongguan-zhongsong"] {
+  --kami-title-font: "Kami Title", "上图东观体", "STZhongsong", serif;
+  --kami-h2-font: "Kami Title", "上图东观体", "STZhongsong", serif;
+  --kami-body: "TeX Gyre Termes", Georgia, "STZhongsong", "华文中宋", "Songti SC", serif;
+  --kami-body-size: 16.5px;
+  --kami-body-lh: 1.92;
+}
+
+/* Font 6: 东观体 + 霞鹜文楷屏幕版 */
+html.ying-kami-markdown-enabled[data-kami-font="wenkai-screen"] {
+  --kami-title-font: "Kami Title", "上图东观体", "LXGW WenKai GB Screen", serif;
+  --kami-h2-font: "LXGW WenKai GB Screen", "LXGW WenKai Screen", "LXGW WenKai", serif;
+  --kami-body: "Inter Variable", "LXGW WenKai GB Screen", "LXGW WenKai Screen", "LXGW WenKai", "霞鹜文楷", serif;
+  --kami-body-size: 16.5px;
+  --kami-body-lh: 1.90;
+}
+
+/* Font 7: 演示魁本楷 + 思源黑体 */
+html.ying-kami-markdown-enabled[data-kami-font="kuiben-noto"] {
+  --kami-title-font: "演示魁本楷", "CooperZhengKai", "汇迹正楷", serif;
+  --kami-h2-font: "演示魁本楷", "CooperZhengKai", "汇迹正楷", serif;
+  --kami-body: "Inter Variable", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+  --kami-body-size: 16px;
+  --kami-body-lh: 1.84;
+}
+
+/* Font 8: 飞书现代无衬线 */
+html.ying-kami-markdown-enabled[data-kami-font="feishu-sans"] {
+  --kami-title-font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+  --kami-h2-font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+  --kami-body: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+  --kami-body-size: 16px;
+  --kami-body-lh: 1.75;
+}
+
+/* ==========================================================================
+   0. Unified SiYuan Shell Chrome Harmonization (Eliminates cool-grey daylight seam!)
+      Aligns Docks, Tab Bar, Sidebars, Status Bar & Splitters with active palette.
+   ========================================================================== */
+html.ying-kami-markdown-enabled {
+  --b3-body-background: var(--kami-paper-tint);
+  --b3-theme-background: var(--kami-paper);
+  --b3-theme-background-light: #e5e7eb;
+  --b3-theme-surface: var(--kami-paper-raised);
+  --b3-theme-surface-light: color-mix(in srgb, var(--kami-paper) 94%, transparent);
+  --b3-theme-surface-lighter: var(--kami-rule);
+  --b3-border-color: var(--kami-rule);
+  --b3-dock-shadow-color: var(--kami-rule);
+  --b3-list-hover: var(--kami-paper-tint);
+  --b3-list-icon-hover: var(--kami-accent-soft);
+  --b3-toolbar-color: var(--kami-warm);
+  --b3-toolbar-hover: var(--kami-paper-tint);
+  --b3-menu-background: var(--kami-paper);
+  --b3-menu-icon-color: var(--kami-muted);
+  --b3-tooltips-background: #23252b;
+  --b3-tooltips-color: #f3f4f6;
+  --b3-tooltips-second-color: #a6acb8;
+  --b3-tooltips-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  --b3-scroll-color: var(--kami-rule-strong);
+  --b3-theme-primary: var(--kami-accent);
+  --b3-theme-primary-light: color-mix(in srgb, var(--kami-accent) 78%, transparent);
+  --b3-theme-primary-lighter: var(--kami-accent-border);
+  --b3-theme-primary-lightest: var(--kami-accent-soft);
+  --b3-theme-on-background: var(--kami-ink);
+  --b3-theme-on-surface: var(--kami-warm);
+  --b3-theme-on-surface-light: var(--kami-muted);
+}
+
+html[data-theme-mode="dark"].ying-kami-markdown-enabled {
+  --b3-theme-background-light: #3a3d45;
+  --b3-tooltips-background: #2b2d34;
+  --b3-tooltips-color: #f3f4f6;
+  --b3-tooltips-second-color: #a6acb8;
+}
+
+html.ying-kami-markdown-enabled body,
+html.ying-kami-markdown-enabled .layout,
+html.ying-kami-markdown-enabled .layout__center,
+html.ying-kami-markdown-enabled .layout__wnd,
+html.ying-kami-markdown-enabled .layout__wnd--active,
+html.ying-kami-markdown-enabled .layout__empty,
+html.ying-kami-markdown-enabled .layout-tab-container {
+  background-color: var(--kami-paper-raised);
+}
+
+html.ying-kami-markdown-enabled :is(.dock, .toolbar, #toolbar, .status, .sy__file, .sy__outline, .sy__backlink, .sy__bookmark, .sy__tag, .sy__graph) {
+  background-color: var(--kami-paper-raised) !important;
+  border-color: var(--kami-rule) !important;
+  color: var(--kami-warm);
+}
+
+/* Keep third-party dock plugins (e.g. 智能体 / 评论 / 日历 / PDF) compact & untouched */
+html.ying-kami-markdown-enabled :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-typography {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+html.ying-kami-markdown-enabled :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-typography h1 {
+  font-size: 18px !important;
+  margin: 0.9rem 0 0.4rem !important;
+}
+
+html.ying-kami-markdown-enabled :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-typography h2 {
+  font-size: 16px !important;
+  margin: 0.8rem 0 0.35rem !important;
+}
+
+html.ying-kami-markdown-enabled :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-typography h3 {
+  font-size: 14.5px !important;
+  margin: 0.65rem 0 0.3rem !important;
+}
+
+html.ying-kami-markdown-enabled .dock__item:hover,
+html.ying-kami-markdown-enabled .dock__item--active,
+html.ying-kami-markdown-enabled .dock__item--activefocus {
+  background-color: var(--kami-accent-soft) !important;
+  color: var(--kami-accent) !important;
+}
+
+html.ying-kami-markdown-enabled .layout-tab-bar {
+  background-color: var(--kami-paper-raised) !important;
+  border-bottom: 1px solid var(--kami-rule) !important;
+}
+
+html.ying-kami-markdown-enabled .layout-tab-bar .item {
+  background-color: transparent;
+  color: var(--kami-muted);
+  border-radius: 7px 7px 0 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+html.ying-kami-markdown-enabled .layout-tab-bar .item:hover {
+  background-color: var(--kami-paper-tint);
+  color: var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled .layout-tab-bar .item--focus {
+  background-color: var(--kami-paper) !important;
+  color: var(--kami-ink) !important;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--kami-accent) !important;
+}
+
+html.ying-kami-markdown-enabled .layout-tab-bar .item--focus::after {
+  background-color: var(--kami-accent) !important;
+}
+
+html.ying-kami-markdown-enabled .layout__resize::after {
+  background-color: var(--kami-rule) !important;
+}
+
+html.ying-kami-markdown-enabled .layout__resize:hover::after {
+  background-color: var(--kami-accent-border) !important;
+}
+
+html.ying-kami-markdown-enabled .b3-list-item--focus {
+  background-color: var(--kami-accent-soft) !important;
+  color: var(--kami-accent-deep) !important;
+}
+
+html.ying-kami-markdown-enabled .protyle-breadcrumb {
+  background-color: var(--kami-paper) !important;
+  border-bottom: 1px solid var(--kami-rule);
+}
+
+/* ==========================================================================
+   1. SiYuan 3.5-Native Canvas Foundation (0px drift across all widths)
+   ========================================================================== */
+html.ying-kami-markdown-enabled .protyle,
+html.ying-kami-markdown-enabled .protyle-content {
+  background: var(--kami-paper) !important;
+  scrollbar-gutter: stable;
+}
+
+html.ying-kami-markdown-enabled .protyle-breadcrumb {
+  background: var(--kami-paper);
+  border-bottom: 1px solid var(--kami-rule);
+  color: var(--kami-muted);
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-title, .protyle-wysiwyg, .b3-typography) {
-  color: var(--kami-ink);
+  color: var(--kami-body-ink);
   font-family: var(--kami-body) !important;
-  font-size: 17px;
-  line-height: 1.78;
-  letter-spacing: 0;
-  -webkit-font-smoothing: antialiased;
+  font-size: var(--kami-body-size);
+  font-weight: 400;
+  line-height: var(--kami-body-lh);
+  letter-spacing: 0.014em;
+  -webkit-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
 }
 
-html.ying-kami-markdown-enabled :is(.protyle-wysiwyg, .b3-typography) {
-  box-sizing: border-box;
-  width: calc(100% - var(--kami-reading-inset)) !important;
-  max-width: var(--kami-reading-width) !important;
-  margin-right: auto;
-  margin-left: auto;
-  background: var(--kami-paper);
+html.ying-kami-markdown-enabled :is(.protyle-wysiwyg, .b3-typography) ::selection {
+  background: var(--kami-accent-soft);
+  color: var(--kami-ink);
 }
 
-html.ying-kami-markdown-enabled .protyle-content {
-  background: #ffffff !important;
+/* Keep SiYuan 3.5 nested rich document title completely flush (zero double padding!) */
+html.ying-kami-markdown-enabled .protyle-title__rich .protyle-content,
+html.ying-kami-markdown-enabled .protyle-title__rich .protyle-wysiwyg {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
 }
 
+/* ==========================================================================
+   2. Document Title & Headings — Claude Desktop Refined Editorial Hierarchy (30 → 25 → 21 → 18 → 16.5)
+   ========================================================================== */
 html.ying-kami-markdown-enabled .protyle-title {
-  box-sizing: border-box;
-  width: calc(100% - var(--kami-reading-inset)) !important;
-  max-width: var(--kami-reading-width) !important;
-  margin-right: auto;
-  margin-left: auto;
-  padding-top: 3.5rem;
+  padding-top: 0.8rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+  border-bottom: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 html.ying-kami-markdown-enabled .protyle-title__input {
   color: var(--kami-ink);
-  font-family: "Kami Title", "上图东观体", var(--kami-body) !important;
-  font-size: 38.25px;
-  font-weight: 400;
-  line-height: 1.28;
-  letter-spacing: 0;
+  font-family: var(--kami-title-font) !important;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  background: transparent !important;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg > [data-node-id].p {
+  margin-top: 0.52rem;
+  margin-bottom: 0.52rem;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h1, .b3-typography h1) {
   color: var(--kami-ink);
-  font-family: "Kami Title", "上图东观体", var(--kami-body) !important;
-  font-size: 38.25px;
-  font-weight: 400;
-  line-height: 1.28;
-  margin: 0 0 45.9px;
-  padding: 0 0 14.45px;
-  border-bottom: 1px solid var(--kami-rule-strong);
+  font-family: var(--kami-title-font) !important;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.014em;
+  margin: 1.85rem 0 0.65rem;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h2, .b3-typography h2) {
-  color: var(--kami-blue);
-  font-family: "Kami Section", "汇迹正楷", var(--kami-body) !important;
-  font-size: 26.52px;
-  font-weight: 400;
-  line-height: 1.46;
-  margin: 51px 0 17px;
-  padding: 0 0 7.82px;
-  border-bottom: 1px solid var(--kami-rule-strong);
+  color: var(--kami-ink);
+  font-family: var(--kami-h2-font) !important;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  margin: 1.65rem 0 0.55rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h3, .b3-typography h3) {
-  color: var(--kami-blue-ink);
-  font-family: "演示魁本楷", var(--kami-body) !important;
-  font-size: 20.74px;
-  font-weight: 400;
-  line-height: 1.52;
-  margin: 45.05px 0 15.3px;
-  font-synthesis: none;
+  color: var(--kami-ink);
+  font-family: var(--kami-h2-font) !important;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: -0.004em;
+  margin: 1.35rem 0 0.45rem;
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h4, .b3-typography h4) {
-  color: #3e5157;
-  font-family: "Kami Minor", "汇迹正楷", var(--kami-body) !important;
-  font-size: 17.51px;
-  font-weight: 400;
-  line-height: 1.48;
-  margin: 34px 0 11.22px;
-  padding-left: 9.52px;
-  border-left: 1px solid rgba(41, 67, 77, 0.38);
+  color: var(--kami-warm);
+  font-family: var(--kami-body) !important;
+  font-size: 15.8px;
+  font-weight: 650;
+  line-height: 1.52;
+  margin: 1.15rem 0 0.38rem;
+  padding: 0;
+  border: none;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .h5, .protyle-wysiwyg .h6, .b3-typography h5, .b3-typography h6) {
   color: var(--kami-muted);
   font-family: var(--kami-ui) !important;
-  font-size: 14.28px;
+  font-size: 14.5px;
   font-weight: 650;
-  line-height: 1.45;
-  margin: 28.9px 0 9.52px;
+  letter-spacing: 0.03em;
+  line-height: 1.48;
+  margin: 1.05rem 0 0.36rem;
 }
 
+html.ying-kami-markdown-enabled .protyle-gutters button {
+  color: var(--kami-muted);
+  opacity: 0.68;
+  transition: opacity 0.14s ease, color 0.14s ease;
+}
+
+html.ying-kami-markdown-enabled .protyle-gutters button:hover {
+  color: var(--kami-accent);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. Inline Emphasis, Block Refs, Tags & Links
+   ========================================================================== */
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg strong, .protyle-wysiwyg span[data-type~="strong"], .b3-typography strong) {
-  font-weight: 700;
+  color: var(--kami-ink);
+  font-weight: 680;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg em, .protyle-wysiwyg span[data-type~="em"], .b3-typography em) {
@@ -174,52 +724,116 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg em, .protyle-wysiwyg span[d
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg del, .protyle-wysiwyg span[data-type~="s"], .b3-typography del) {
   color: var(--kami-muted);
-  text-decoration-color: #aaa79d;
+  text-decoration-color: var(--kami-rule-strong);
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg span[data-type~="block-ref"] {
+  color: var(--kami-accent-deep) !important;
+  font-weight: 550;
+  text-decoration: none !important;
+  background: var(--kami-accent-soft);
+  border: 1px solid var(--kami-accent-border);
+  padding: 0.02em 0.36em 0.04em;
+  margin: 0 0.04em;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg span[data-type~="block-ref"]:hover {
+  background: var(--kami-accent-soft);
+  border-color: var(--kami-accent);
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg span[data-type~="tag"], .b3-typography span[data-type~="tag"]) {
   display: inline-flex;
   align-items: center;
-  margin: 0 0.08em;
-  padding: 0.06em 0.44em 0.1em;
-  border: 1px solid rgba(6, 82, 121, 0.28);
+  margin: 0 0.12em;
+  padding: 0.04em 0.48em 0.08em;
+  border: 1px solid var(--kami-rule-strong);
   border-radius: 999px;
-  background: rgba(227, 240, 244, 0.72);
-  color: var(--kami-blue) !important;
-  font-family: var(--kami-body);
-  font-size: 0.86em;
-  font-weight: 600;
-  line-height: 1.35;
+  background: var(--kami-paper-raised);
+  color: var(--kami-warm) !important;
+  font-family: var(--kami-ui);
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.38;
   text-decoration: none !important;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg span[data-type~="tag"], .b3-typography span[data-type~="tag"]):hover {
-  border-color: rgba(6, 82, 121, 0.48);
-  background: rgba(227, 240, 244, 0.96);
+  border-color: var(--kami-accent-border);
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent) !important;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg a, .protyle-wysiwyg span[data-type~="a"], .b3-typography a) {
-  color: #044766;
+  color: var(--kami-accent);
   font-weight: 500;
   text-decoration-line: underline;
-  text-decoration-color: rgba(4, 71, 102, 0.45);
+  text-decoration-color: var(--kami-accent-border);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.24em;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg a, .protyle-wysiwyg span[data-type~="a"], .b3-typography a):hover {
-  color: var(--kami-blue);
-  text-decoration-color: var(--kami-blue);
+  color: var(--kami-accent-deep);
+  text-decoration-color: var(--kami-accent);
   text-decoration-thickness: 1.5px;
 }
 
+/* ==========================================================================
+   4. Lists & Task Checkboxes — Exact Baseline Alignment
+   ========================================================================== */
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg li::marker, .b3-typography li::marker) {
-  color: var(--kami-blue);
+  color: var(--kami-muted);
   font-family: var(--kami-ui);
-  font-size: 0.84em;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .list { margin: 0.5rem 0; }
+html.ying-kami-markdown-enabled .protyle-wysiwyg .li + .li { margin-top: 0.32rem; }
+html.ying-kami-markdown-enabled .protyle-wysiwyg .li > .p { margin-top: 0 !important; margin-bottom: 0.26rem; }
+html.ying-kami-markdown-enabled .protyle-wysiwyg .li > .protyle-action { height: 30px; line-height: 30px; top: 4px; }
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .li[data-subtype="o"] > .protyle-action--order {
+  color: var(--kami-accent) !important;
+  font-family: var(--kami-ui);
+  font-size: 0.92em;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 30px;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .li[data-subtype="u"] > .protyle-action {
+  color: var(--kami-bronze) !important;
+  opacity: 0.85;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .li[data-subtype="o"]:has(> .list, > .p ~ .p) > .protyle-action + .p {
+  font-weight: 600;
+  font-size: 1.02em;
+  color: var(--kami-ink);
+  margin-bottom: 0.36rem;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .list[data-node-id] .li::before {
+  border-left-color: var(--kami-rule) !important;
+  transition: border-left-color 0.14s ease;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .list[data-node-id] .li:hover::before {
+  border-left-color: var(--kami-accent-border) !important;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .protyle-task--done > .p {
+  color: var(--kami-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--kami-rule-strong);
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg input[type="checkbox"], .b3-typography input[type="checkbox"]) {
@@ -227,59 +841,76 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg input[type="checkbox"], .b3
   height: 1rem;
   margin-right: 0.5rem;
   border: 1px solid var(--kami-rule-strong);
-  border-radius: 2px;
-  accent-color: var(--kami-blue);
+  border-radius: 3px;
+  accent-color: var(--kami-accent);
   vertical-align: -0.12em;
 }
 
+/* ==========================================================================
+   5. Blockquotes & Native Callouts — Authentic Claude Desktop Calm Editorial Cards
+   ========================================================================== */
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .bq, .protyle-wysiwyg blockquote, .b3-typography blockquote) {
   position: relative;
-  margin: 1.65rem 0;
-  padding: 0.3rem 0 0.3rem 1.25rem;
+  margin: 1.15rem 0;
+  padding: 0.2rem 0 0.2rem 1.05rem;
   border: 0;
-  border-left: 1px solid var(--kami-rule-strong);
+  border-left: 2.5px solid var(--kami-accent);
   border-radius: 0;
   background: transparent;
   color: var(--kami-warm);
   font-family: var(--kami-body);
-  line-height: 1.72;
-  gap: 0.22rem;
+  line-height: 1.8;
+  gap: 0.2rem;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .bq, .protyle-wysiwyg blockquote, .b3-typography blockquote)::before {
-  content: "“";
-  position: absolute;
-  top: -0.28rem;
-  right: auto;
-  bottom: auto;
-  left: 0.42rem;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: transparent;
-  color: var(--kami-blue);
-  font-family: Georgia, "Songti SC", serif;
-  font-size: 1.5rem;
-  line-height: 1;
+  content: none;
 }
 
 html.ying-kami-markdown-enabled .protyle-wysiwyg .bq > .p {
   margin: 0;
-  padding-top: 0.14rem;
-  padding-bottom: 0.14rem;
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
 }
 
+/* Native SiYuan Callout Blocks — Claude Desktop Soft Stone Card (12px radius) */
+html.ying-kami-markdown-enabled .protyle-wysiwyg .callout {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--kami-rule);
+  background: var(--kami-paper-raised);
+  box-shadow: none;
+}
+
+html.ying-kami-markdown-enabled .protyle-wysiwyg .callout-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--kami-accent-soft);
+  font-family: var(--kami-ui);
+  font-size: 0.84em;
+  font-weight: 650;
+  color: var(--kami-accent-deep);
+  margin-bottom: 0.45rem;
+}
+
+/* ==========================================================================
+   6. Inline Code & Display Math Equations
+   ========================================================================== */
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg span[data-type~="code"], .b3-typography code:not(.hljs)) {
-  color: var(--kami-blue);
-  background: #e9edf2;
-  border: 0;
-  border-radius: 3px;
+  color: var(--kami-accent-deep);
+  background: var(--kami-paper-tint);
+  border: 1px solid rgba(28, 27, 24, 0.06);
+  border-radius: 4px;
   box-shadow: none !important;
   filter: none !important;
   font-family: var(--kami-mono);
-  font-size: 0.8em;
+  font-size: 0.84em;
   font-weight: 500;
-  padding: 0.12em 0.32em;
+  padding: 0.1em 0.38em;
   text-shadow: none !important;
 }
 
@@ -291,13 +922,13 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg div[data-type="NodeMathBloc
   position: relative;
   box-sizing: border-box;
   counter-increment: kami-equation;
-  margin: 1.65rem 0;
-  padding: 0.9rem 3.5rem 0.9rem 2.35rem;
+  margin: 1.5rem 0;
+  padding: 0.9rem 3.5rem 0.9rem 1.8rem;
   overflow-x: auto;
   border-top: 1px solid var(--kami-rule);
   border-bottom: 1px solid var(--kami-rule);
   background: transparent;
-  color: var(--kami-blue-ink);
+  color: var(--kami-ink);
   text-align: left;
 }
 
@@ -305,9 +936,9 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg div[data-type="NodeMathBloc
   content: "(" counter(kami-equation) ")";
   position: absolute;
   top: 50%;
-  right: 1rem;
+  right: 0.9rem;
   color: var(--kami-muted);
-  font-family: var(--kami-body);
+  font-family: var(--kami-ui);
   font-size: 0.82em;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -315,8 +946,6 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg div[data-type="NodeMathBloc
   pointer-events: none;
 }
 
-/* Inline formulas belong to the sentence flow, so they must not inherit the
- * framed display-math treatment above. */
 html.ying-kami-markdown-enabled :is(
   .protyle-wysiwyg span[data-type~="inline-math"],
   .b3-typography span[data-type~="inline-math"]
@@ -330,232 +959,231 @@ html.ying-kami-markdown-enabled :is(
   border-radius: 0;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--kami-blue-ink);
+  color: var(--kami-ink);
   text-align: inherit;
 }
 
-/* Typora Kami macOS code window, mapped to SiYuan's NodeCodeBlock. */
+/* ==========================================================================
+   7. Theme-Synced Code Blocks (Automatically follows active Typora Theme!)
+      Each of the 12 Typora themes sets its own authentic code window tokens & chrome
+      (dark macOS window / Winter-is-Coming light / GitHub clean / LaTeX listings / Claude stone).
+   ========================================================================== */
+html.ying-kami-markdown-enabled {
+  --kami-mac-bg: #1a1b26;
+  --kami-mac-bar: #2d2d3a;
+  --kami-mac-border: rgba(255, 255, 255, 0.08);
+  --kami-mac-divider: rgba(255, 255, 255, 0.07);
+  --kami-mac-shadow: 0 10px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --kami-mac-text: #a9b1d6;
+  --kami-mac-muted: #7882a6;
+  --kami-mac-lang-bg: rgba(255, 255, 255, 0.08);
+  --kami-mac-kw: #bb9af7;
+  --kami-mac-str: #9ece6a;
+  --kami-mac-num: #ff9e64;
+  --kami-mac-fn: #7aa2f7;
+  --kami-mac-type: #e0af68;
+  --kami-mac-radius: 12px;
+  --kami-mac-bar-h: 36px;
+  --kami-mac-title-pad: 74px;
+  --kami-mac-dots-display: block;
+}
+
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .code-block, .b3-typography pre) {
   position: relative;
   overflow: hidden;
-  margin: 1.9rem 0;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  background: var(--kami-dark-panel) !important;
-  box-shadow: 0 10px 28px rgba(17, 18, 25, 0.16);
-  color: var(--kami-code-text);
+  margin: 1.55rem 0;
+  padding: var(--kami-mac-bar-h, 36px) 0 0 !important;
+  border: 1px solid var(--kami-mac-border);
+  border-radius: var(--kami-mac-radius, 12px);
+  background: var(--kami-mac-bg) !important;
+  box-shadow: var(--kami-mac-shadow);
+  color: var(--kami-mac-text);
   font-family: var(--kami-mono);
-  font-size: 0.94em;
-  font-weight: 500;
-  line-height: 1.82;
+  font-size: 0.89em;
+  font-weight: 450;
+  line-height: 1.78;
 }
 
+/* Code Block Title Bar (adapts automatically to active Typora theme) */
 html.ying-kami-markdown-enabled .protyle-wysiwyg div[data-type="NodeCodeBlock"].code-block::before,
 html.ying-kami-markdown-enabled .b3-typography pre::before {
-  content: "code" !important;
+  content: "" !important;
   position: absolute;
-  z-index: 3;
-  inset: 0 0 auto;
-  display: grid !important;
-  height: 2.15rem;
-  place-items: center;
-  border-radius: 10px 10px 0 0;
-  background: var(--kami-code-chrome) !important;
-  color: #8a8a9a !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--kami-mac-bar-h, 36px);
+  display: flex !important;
+  align-items: center;
+  padding-left: var(--kami-mac-title-pad, 74px);
+  background: var(--kami-mac-bar) !important;
+  border-bottom: 1px solid var(--kami-mac-divider);
+  color: var(--kami-mac-muted) !important;
   font-family: var(--kami-mono);
-  font-size: 0.9rem;
+  font-size: 11.5px;
   font-weight: 500;
+  letter-spacing: 0.02em;
   pointer-events: none;
+  z-index: 2;
 }
 
 html.ying-kami-markdown-enabled .protyle-wysiwyg div[data-type="NodeCodeBlock"].code-block[custom-code-title]::before {
   content: attr(custom-code-title) !important;
 }
 
+/* Authentic macOS Traffic Lights (shown on dark-window Typora themes; cleanly hidden on light/minimal Typora themes!) */
 html.ying-kami-markdown-enabled .protyle-wysiwyg div[data-type="NodeCodeBlock"].code-block::after,
 html.ying-kami-markdown-enabled .b3-typography pre::after {
-  content: "";
+  content: "" !important;
+  display: var(--kami-mac-dots-display, block);
   position: absolute;
-  z-index: 4;
-  top: 0.73rem;
-  left: 0.9rem;
-  width: 0.66rem;
-  height: 0.66rem;
+  top: 12.5px;
+  left: 14px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: #ff5f56;
-  box-shadow: 1rem 0 0 #ffbd2e, 2rem 0 0 #27c93f;
+  box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #27c93f;
   pointer-events: none;
+  z-index: 3;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .code-block .hljs, .b3-typography pre code.hljs) {
   position: relative;
   z-index: 1;
   display: block;
-  padding: 3.2rem 1.65rem 2.25rem !important;
-  color: var(--kami-code-text);
+  padding: 1rem 1.3rem 1.15rem !important;
+  color: var(--kami-mac-text);
   background: transparent !important;
   font: inherit;
   line-height: inherit;
+  white-space: pre-wrap;
   -webkit-text-fill-color: currentColor;
 }
 
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block > .protyle-action {
   position: absolute !important;
   z-index: 8 !important;
-  inset: 0 !important;
-  display: block !important;
+  top: 0 !important;
+  left: 72px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  height: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
   visibility: visible !important;
   background: transparent !important;
   pointer-events: none;
 }
 
+html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block > .protyle-action > .fn__flex-1 {
+  display: none !important;
+}
+
+/* Language pill sits neatly inside the right of the 36px macOS titlebar */
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action__language {
-  position: absolute;
-  z-index: 5;
-  top: auto;
-  right: 10px;
-  bottom: 8px;
-  left: auto;
-  margin: 0;
-  padding: 2px 5px;
-  color: #8a8a9a;
-  background: var(--kami-code-chrome);
-  border-radius: 3px;
+  position: static !important;
+  order: 2;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--kami-mac-muted);
+  background: var(--kami-mac-lang-bg);
+  border-radius: 5px;
   font-family: var(--kami-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  opacity: 1 !important;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  opacity: 0.92 !important;
   pointer-events: auto;
   text-transform: lowercase;
 }
 
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-icon {
-  position: absolute;
-  z-index: 6;
-  top: 4px;
-  width: 26px;
-  height: 26px;
-  padding: 5px;
-  color: #9da7b3;
+  position: static !important;
+  box-sizing: border-box !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 5px;
+  color: var(--kami-mac-muted);
   background: transparent !important;
   opacity: 0 !important;
   pointer-events: auto;
+  transition: opacity 0.14s ease, color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
 }
 
-/* Copy is a primary code-block action: keep it visible in the upper-right on
- * mouse, keyboard and touch. The secondary menu remains reveal-on-demand. */
+html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-action__menu {
+  order: 1;
+}
+
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-action__copy {
-  right: 10px !important;
-  display: inline-flex !important;
+  order: 3;
   visibility: visible !important;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(192, 202, 245, 0.2);
-  border-radius: 5px;
-  background: rgba(26, 27, 38, 0.34) !important;
-  color: #c0caf5;
-  opacity: 0.86 !important;
+  border: 1px solid var(--kami-mac-divider);
+  background: var(--kami-mac-lang-bg) !important;
+  color: var(--kami-mac-text);
+  opacity: 0.82 !important;
 }
 
-html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-action__copy svg {
+html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-icon svg {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   color: inherit;
   fill: currentColor;
 }
 
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-action__copy:is(:hover, :focus-visible) {
-  border-color: rgba(192, 202, 245, 0.42);
-  background: rgba(26, 27, 38, 0.68) !important;
-  color: #ffffff;
+  border-color: var(--kami-mac-fn);
+  color: var(--kami-mac-fn);
   opacity: 1 !important;
 }
 
-html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action__menu { right: 44px; }
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block:is(:hover, :focus-within) .protyle-action .protyle-icon,
-html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-icon:focus-visible { opacity: 0.8 !important; }
-
+html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-icon:focus-visible { opacity: 0.9 !important; }
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block:is(:hover, :focus-within) .protyle-action .protyle-action__copy,
 html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block .protyle-action .protyle-action__copy:focus-visible { opacity: 1 !important; }
 
-html.ying-kami-markdown-enabled :is(.hljs-comment, .hljs-quote) {
-  color: var(--kami-code-muted) !important;
-}
+/* Syntax Highlighting (Adapts seamlessly between macos-dark and macos-light!) */
+html.ying-kami-markdown-enabled :is(.hljs-comment, .hljs-quote) { color: var(--kami-mac-muted) !important; font-style: italic; }
+html.ying-kami-markdown-enabled :is(.hljs-keyword, .hljs-selector-tag, .hljs-template-tag, .hljs-meta) { color: var(--kami-mac-kw) !important; font-weight: 600; }
+html.ying-kami-markdown-enabled :is(.hljs-type, .hljs-built_in) { color: var(--kami-mac-type) !important; }
+html.ying-kami-markdown-enabled :is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-doctag) { color: var(--kami-mac-str) !important; }
+html.ying-kami-markdown-enabled :is(.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet, .hljs-deletion) { color: var(--kami-mac-num) !important; }
+html.ying-kami-markdown-enabled :is(.hljs-title, .hljs-section, .hljs-function, .hljs-class, .hljs-name, .hljs-tag) { color: var(--kami-mac-fn) !important; }
+html.ying-kami-markdown-enabled :is(.hljs-operator, .hljs-punctuation, .hljs-subst, .hljs-params, .hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-template-variable) { color: var(--kami-mac-text) !important; }
+html.ying-kami-markdown-enabled :is(.hljs-strong, .hljs-emphasis, .hljs-formula) { color: var(--kami-mac-text) !important; }
+html.ying-kami-markdown-enabled .hljs-strong { font-weight: 700; }
+html.ying-kami-markdown-enabled .hljs-emphasis { font-style: italic; }
+html.ying-kami-markdown-enabled :is(.hljs-link, .hljs-selector-attr) { color: var(--kami-mac-fn) !important; }
 
-html.ying-kami-markdown-enabled :is(.hljs-keyword, .hljs-selector-tag, .hljs-template-tag, .hljs-type) {
-  color: var(--kami-code-purple) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-name, .hljs-tag) {
-  color: var(--kami-code-blue) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-operator, .hljs-punctuation, .hljs-subst, .hljs-params) {
-  color: var(--kami-code-text) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-doctag) {
-  color: var(--kami-code-string) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet) {
-  color: var(--kami-code-orange) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-title, .hljs-section, .hljs-function, .hljs-class, .hljs-built_in) {
-  color: var(--kami-code-blue) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-template-variable) {
-  color: var(--kami-code-text) !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-meta, .hljs-meta .hljs-keyword) {
-  color: var(--kami-code-purple) !important;
-}
-
-/* Markdown highlighting uses token classes that are not covered by the
- * programming-language palette. Explicit light colors prevent the active
- * SiYuan highlight theme from leaking near-black text into the dark panel. */
-html.ying-kami-markdown-enabled :is(.hljs-strong, .hljs-emphasis, .hljs-formula) {
-  color: #c0caf5 !important;
-}
-
-html.ying-kami-markdown-enabled .hljs-strong {
-  font-weight: 700;
-}
-
-html.ying-kami-markdown-enabled .hljs-emphasis {
-  font-style: italic;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-link, .hljs-selector-attr) {
-  color: #7dcfff !important;
-}
-
-html.ying-kami-markdown-enabled :is(.hljs-code, .hljs-template-variable) {
-  color: var(--kami-code-string) !important;
-}
-
-html.ying-kami-markdown-enabled .hljs-deletion {
-  color: var(--kami-code-red) !important;
-}
-
+/* ==========================================================================
+   8. Claude Desktop Minimal Horizontal-Rule Tables (Clean, airy, zero boxy clutter)
+   ========================================================================== */
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg table, .b3-typography table) {
   box-sizing: border-box;
   width: 100%;
-  margin: 1.7rem 0;
-  overflow: hidden;
-  border: 1px solid #dce1e4;
-  border-collapse: separate;
-  border-spacing: 0;
-  border-radius: 6px;
-  background: #ffffff;
+  margin: 1.45rem 0;
+  border: 0;
+  border-top: 1px solid var(--kami-rule-strong);
+  border-bottom: 1px solid var(--kami-rule-strong);
+  border-collapse: collapse;
+  background: transparent;
   font-family: var(--kami-ui);
-  font-size: 0.88em;
-  line-height: 1.58;
+  font-size: 0.9em;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
   table-layout: auto;
 }
 
@@ -566,16 +1194,21 @@ html.ying-kami-markdown-enabled .b3-typography .table table {
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg th, .protyle-wysiwyg td, .b3-typography th, .b3-typography td) {
   border: 0;
-  border-right: 1px solid #dce1e4;
-  border-bottom: 1px solid #dce1e4;
-  padding: 0.72rem 0.85rem;
-  background: #ffffff !important;
+  border-bottom: 1px solid var(--kami-rule);
+  padding: 0.64rem 0.9rem;
+  background: transparent !important;
   text-align: left;
   vertical-align: top;
 }
 
-html.ying-kami-markdown-enabled :is(.protyle-wysiwyg th:last-child, .protyle-wysiwyg td:last-child, .b3-typography th:last-child, .b3-typography td:last-child) {
-  border-right: 0;
+html.ying-kami-markdown-enabled :is(.protyle-wysiwyg thead th, .b3-typography thead th, .protyle-wysiwyg th, .b3-typography th) {
+  color: var(--kami-ink);
+  background: var(--kami-paper-raised) !important;
+  border-bottom: 1px solid var(--kami-rule-strong);
+  font-family: var(--kami-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg tbody tr:last-child td, .b3-typography tbody tr:last-child td) {
@@ -586,32 +1219,26 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg th[align="right"], .protyle
   text-align: right;
 }
 
-html.ying-kami-markdown-enabled :is(.protyle-wysiwyg th, .b3-typography th) {
-  color: var(--kami-blue);
-  background: #f4f6f7 !important;
-  font-family: var(--kami-ui);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg tbody tr:hover td, .b3-typography tbody tr:hover td) {
-  background: #f8fafb;
+  background: var(--kami-accent-soft) !important;
 }
 
+/* ==========================================================================
+   9. Highlights, Underlines, Custom Box, Footnotes & Dividers
+   ========================================================================== */
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg mark, .protyle-wysiwyg span[data-type~="mark"], .b3-typography mark) {
-  color: inherit;
+  color: var(--kami-ink);
   background-color: transparent;
-  background-image: linear-gradient(to bottom, transparent 48%, rgba(251, 192, 36, 0.42) 48%, rgba(251, 192, 36, 0.42) 86%, transparent 86%);
+  background-image: linear-gradient(to bottom, transparent 54%, var(--kami-mark) 54%, var(--kami-mark) 90%, transparent 90%);
   border-radius: 0;
-  padding: 0 0.1em;
+  padding: 0 0.12em;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg u, .protyle-wysiwyg span[data-type~="u"], .b3-typography u, .kami-wavy) {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-style: wavy;
-  text-decoration-color: #0b80aa;
+  text-decoration-color: var(--kami-accent-border);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
 }
@@ -623,18 +1250,17 @@ html.ying-kami-markdown-enabled :is(
 ) {
   display: inline-block !important;
   box-sizing: border-box;
-  padding: 0.03em 0.38em 0.09em !important;
-  border: 1.5px solid #065279 !important;
-  border-radius: 2px !important;
-  background: rgba(227, 240, 244, 0.72) !important;
-  box-shadow: inset 0 -1px 0 rgba(6, 82, 121, 0.12);
+  padding: 0.04em 0.44em 0.08em !important;
+  border: 1px solid var(--kami-bronze-border) !important;
+  border-radius: 4px !important;
+  background: var(--kami-bronze-soft) !important;
   color: inherit !important;
-  line-height: 1.38 !important;
+  line-height: 1.4 !important;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg img, .b3-typography img) {
   max-width: 100%;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg sup, .protyle-wysiwyg span[data-type~="footnote"], .protyle-wysiwyg span[data-type~="footnotes-ref"], .b3-typography .footnote-ref) {
@@ -644,29 +1270,835 @@ html.ying-kami-markdown-enabled :is(.protyle-wysiwyg sup, .protyle-wysiwyg span[
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--kami-blue);
+  color: var(--kami-accent);
   font-family: var(--kami-ui);
   font-size: 0.74em;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   vertical-align: 0.2em;
 }
 
 html.ying-kami-markdown-enabled :is(.protyle-wysiwyg .hr > div::after, .b3-typography hr) {
   width: 4.5rem;
-  height: 1px;
-  margin: 2.8rem auto;
+  height: 1.5px;
+  margin: 2.4rem auto;
   border: 0;
-  background: var(--kami-rule-strong);
+  background: linear-gradient(90deg, transparent, var(--kami-rule-strong), transparent);
+}
+
+/* ==========================================================================
+   9.5. 6 AUTHENTIC TYPORA CLASSIC MARKDOWN LAYOUT THEMES (data-kami-layout)
+        lapis (default) | phycat | orangeheart | vue | pie | claude
+        Strictly scoped to .protyle-wysiwyg & main document canvas (zero dock leak!)
+   ========================================================================== */
+
+/* --- Layout 1: Typora Lapis 青金石 (YiNNx/typora-theme-lapis, 4.5k+ ★) ---
+   Authentic Winter-is-Coming Light code block built directly into Lapis! */
+html.ying-kami-markdown-enabled:not([data-kami-layout]),
+html.ying-kami-markdown-enabled[data-kami-layout="lapis"] {
+  --kami-mac-bg: #f6f8fb;
+  --kami-mac-bar: #edf2f8;
+  --kami-mac-border: #dbe3ee;
+  --kami-mac-divider: #e2e8f0;
+  --kami-mac-shadow: 0 2px 10px rgba(30, 41, 59, 0.04);
+  --kami-mac-text: #273449;
+  --kami-mac-muted: #64748b;
+  --kami-mac-lang-bg: rgba(72, 112, 172, 0.10);
+  --kami-mac-kw: #7c3aed;
+  --kami-mac-str: #2a7b4f;
+  --kami-mac-num: #b45309;
+  --kami-mac-fn: #2b5fa8;
+  --kami-mac-type: #0369a1;
+  --kami-mac-radius: 8px;
+  --kami-mac-bar-h: 32px;
+  --kami-mac-title-pad: 14px;
+  --kami-mac-dots-display: none;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-title {
+  padding-bottom: 0.78rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1.5px solid var(--kami-accent-border);
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg .h1 {
+  color: var(--kami-accent-deep);
+  border-bottom: 1.5px solid var(--kami-accent-border);
+  padding-bottom: 0.32rem;
+  margin: 2rem 0 0.9rem;
+}
+
+/* Iconic Typora Lapis Solid Pill H2 Badge */
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg .h2 {
+  margin: 1.85rem 0 0.72rem;
+  font-size: 18.5px;
+  line-height: 1.45;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg .h2 > div:first-child {
+  display: inline-block;
+  padding: 3px 12px 4px;
+  border-radius: 5px;
+  background: var(--kami-accent);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg .h3 {
+  color: var(--kami-accent-deep);
+  font-size: 17.5px;
+  font-weight: 650;
+  padding-left: 10px;
+  border-left: 3.5px solid var(--kami-accent);
+  margin: 1.45rem 0 0.52rem;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg .h4 {
+  color: var(--kami-accent);
+  font-weight: 650;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.72rem 1.05rem;
+  border-left: 4px solid var(--kami-accent);
+  border-radius: 0 7px 7px 0;
+  background: var(--kami-paper-raised);
+  color: var(--kami-warm);
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg span[data-type~="code"] {
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent-deep);
+  border: none;
+  padding: 0.12em 0.42em;
+  border-radius: 4px;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg table {
+  border: 1px solid var(--kami-rule-strong);
+  border-radius: 6px;
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg :is(th, td) {
+  border: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled:is(:not([data-kami-layout]), [data-kami-layout="lapis"]) .protyle-wysiwyg thead th {
+  background: var(--kami-accent-soft) !important;
+  color: var(--kami-accent-deep);
+  border-bottom: 1.5px solid var(--kami-accent-border);
+}
+
+/* --- Layout 2: Typora Phycat 猫薄荷 (sumruler/typora-theme-phycat, 2k+ ★) ---
+   Built-in Slate Mint-Dark macOS code window */
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] {
+  --kami-mac-bg: #1e242b;
+  --kami-mac-bar: #28303a;
+  --kami-mac-border: rgba(255, 255, 255, 0.09);
+  --kami-mac-divider: rgba(255, 255, 255, 0.07);
+  --kami-mac-text: #cdd9e5;
+  --kami-mac-muted: #768390;
+  --kami-mac-kw: #7ee787;
+  --kami-mac-str: #a5d6ff;
+  --kami-mac-num: #f2cc60;
+  --kami-mac-fn: #79c0ff;
+  --kami-mac-type: #ffa657;
+  --kami-mac-radius: 10px;
+  --kami-mac-dots-display: block;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-title {
+  padding-bottom: 0.72rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg .h1 {
+  color: var(--kami-ink);
+  font-weight: 700;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--kami-accent-border);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg .h2 {
+  position: relative;
+  margin: 1.8rem 0 0.78rem;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg .h2 > div:first-child {
+  display: inline-block;
+  padding: 2px 10px 4px;
+  border-radius: 6px;
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent-deep);
+  border-bottom: 2.5px solid var(--kami-accent);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg .h3 {
+  color: var(--kami-ink);
+  font-size: 17.5px;
+  font-weight: 650;
+  padding-left: 11px;
+  border-left: 3.5px solid var(--kami-accent);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.82rem 1.15rem;
+  border: 1px solid var(--kami-accent-border);
+  border-left: 4px solid var(--kami-accent);
+  border-radius: 9px;
+  background: var(--kami-accent-soft);
+  color: var(--kami-body-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg span[data-type~="code"] {
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent-deep);
+  border: 1px solid var(--kami-accent-border);
+  border-radius: 5px;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg table {
+  border: 1px solid var(--kami-rule-strong);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg :is(th, td) {
+  border: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="phycat"] .protyle-wysiwyg tbody tr:nth-child(even) td {
+  background: var(--kami-paper-raised) !important;
+}
+
+/* --- Layout 3: Typora OrangeHeart 暖橘志 (evgo2017/typora-theme-orange-heart) ---
+   Built-in Pie/OrangeHeart Charcoal macOS code window */
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] {
+  --kami-mac-bg: #23242b;
+  --kami-mac-bar: #2e303a;
+  --kami-mac-text: #e2dfd8;
+  --kami-mac-muted: #8f93a2;
+  --kami-mac-kw: #ff8c73;
+  --kami-mac-str: #b4dc86;
+  --kami-mac-num: #f6c177;
+  --kami-mac-fn: #89b4fa;
+  --kami-mac-type: #f3a683;
+  --kami-mac-radius: 10px;
+  --kami-mac-dots-display: block;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-title {
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 2px solid var(--kami-accent);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-wysiwyg .h1 {
+  color: var(--kami-ink);
+  border-bottom: 2px solid var(--kami-accent);
+  padding-bottom: 0.35rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-wysiwyg .h2 {
+  margin: 1.9rem 0 0.82rem;
+  padding: 0;
+  border-bottom: 2px solid var(--kami-accent);
+  font-size: 18.5px;
+  line-height: 1.4;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-wysiwyg .h2 > div:first-child {
+  display: inline-block;
+  padding: 4px 14px 4px;
+  border-radius: 6px 6px 0 0;
+  background: var(--kami-accent);
+  color: #ffffff;
+  font-weight: 650;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-wysiwyg .h3 {
+  color: var(--kami-accent-deep);
+  font-size: 17.5px;
+  font-weight: 700;
+  padding-left: 9px;
+  border-left: 3px solid var(--kami-accent);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-wysiwyg :is(strong, span[data-type~="strong"]) {
+  color: var(--kami-accent-deep);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="orangeheart"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.8rem 1.15rem;
+  border-left: 4px solid var(--kami-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--kami-accent-soft);
+  color: var(--kami-body-ink);
+}
+
+/* --- Layout 4: Typora Vue 清翠文档 (blinkfox/typora-vue-theme, 2.5k+ ★) ---
+   Built-in Vue Docs Clean Light Code Block with Accent Left Bar */
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] {
+  --kami-mac-bg: #f8f9fa;
+  --kami-mac-bar: #f1f4f6;
+  --kami-mac-border: #e3e8ec;
+  --kami-mac-divider: #e7ecef;
+  --kami-mac-shadow: none;
+  --kami-mac-text: #2c3e50;
+  --kami-mac-muted: #7f8c8d;
+  --kami-mac-lang-bg: rgba(44, 62, 80, 0.06);
+  --kami-mac-kw: #2f855a;
+  --kami-mac-str: #b7791f;
+  --kami-mac-num: #c53030;
+  --kami-mac-fn: #2b6cb0;
+  --kami-mac-type: #6b46c1;
+  --kami-mac-radius: 7px;
+  --kami-mac-bar-h: 30px;
+  --kami-mac-title-pad: 14px;
+  --kami-mac-dots-display: none;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg .code-block {
+  border-left: 3.5px solid var(--kami-accent) !important;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-title {
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg .h1 {
+  border-bottom: 1px solid var(--kami-rule);
+  padding-bottom: 0.36rem;
+  color: var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg .h2 {
+  border-bottom: 1px solid var(--kami-rule);
+  border-left: 4px solid var(--kami-accent);
+  padding: 0.1rem 0 0.32rem 0.72rem;
+  color: var(--kami-ink);
+  font-size: 20.5px;
+  font-weight: 650;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg .h3 {
+  color: var(--kami-ink);
+  font-weight: 650;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.76rem 1.12rem;
+  border-left: 4px solid var(--kami-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--kami-accent-soft);
+  color: var(--kami-warm);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg table {
+  border: 1px solid var(--kami-rule-strong);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg :is(th, td) {
+  border: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vue"] .protyle-wysiwyg tbody tr:nth-child(even) td {
+  background: var(--kami-paper-raised) !important;
+}
+
+/* --- Layout 5: Typora Pie 派·书刊杂志 (kevinzhow/typora-theme-pie) ---
+   Built-in Iconic Pie Matte-Black macOS Window */
+html.ying-kami-markdown-enabled[data-kami-layout="pie"] {
+  --kami-mac-bg: #1e1f26;
+  --kami-mac-bar: #2a2c36;
+  --kami-mac-radius: 10px;
+  --kami-mac-dots-display: block;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="pie"] .protyle-title {
+  position: relative;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.3rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="pie"] .protyle-title::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--kami-accent);
+  margin-top: 0.72rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="pie"] .protyle-wysiwyg .h2 {
+  padding-left: 11px;
+  border-left: 3.5px solid var(--kami-accent);
+  font-size: 20.5px;
+  font-weight: 700;
+  color: var(--kami-ink);
+  margin: 1.85rem 0 0.65rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="pie"] .protyle-wysiwyg .h3 {
+  font-size: 17.5px;
+  font-weight: 650;
+  color: var(--kami-ink);
+  border-bottom: 1px dashed var(--kami-rule-strong);
+  padding-bottom: 0.2rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="pie"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.78rem 1.12rem;
+  border: 1px solid var(--kami-rule);
+  border-left: 3px solid var(--kami-accent);
+  border-radius: 7px;
+  background: var(--kami-paper-raised);
+  color: var(--kami-warm);
+}
+
+/* --- Layout 6: Typora GitHub 官方经典 (Native GitHub Docs Markdown) ---
+   Built-in Authentic GitHub #f6f8fa Clean Minimal Code Card */
+html.ying-kami-markdown-enabled[data-kami-layout="github"] {
+  --kami-mac-bg: #f6f8fa;
+  --kami-mac-bar: #f6f8fa;
+  --kami-mac-border: #d8dee4;
+  --kami-mac-divider: #eaeef2;
+  --kami-mac-shadow: none;
+  --kami-mac-text: #24292f;
+  --kami-mac-muted: #57606a;
+  --kami-mac-lang-bg: rgba(36, 41, 47, 0.06);
+  --kami-mac-kw: #cf222e;
+  --kami-mac-str: #0a3069;
+  --kami-mac-num: #0550ae;
+  --kami-mac-fn: #8250df;
+  --kami-mac-type: #953800;
+  --kami-mac-radius: 6px;
+  --kami-mac-bar-h: 30px;
+  --kami-mac-title-pad: 14px;
+  --kami-mac-dots-display: none;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="github"] .protyle-title {
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.05rem;
+  border-bottom: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="github"] .protyle-wysiwyg :is(.h1, .h2) {
+  padding-bottom: 0.32rem;
+  border-bottom: 1px solid var(--kami-rule);
+  color: var(--kami-ink);
+  font-weight: 650;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="github"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.2rem 1rem;
+  border-left: 3.5px solid var(--kami-rule-strong);
+  background: transparent;
+  color: var(--kami-muted);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="github"] .protyle-wysiwyg table {
+  border: 1px solid var(--kami-rule-strong);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="github"] .protyle-wysiwyg :is(th, td) {
+  border: 1px solid var(--kami-rule);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="github"] .protyle-wysiwyg tbody tr:nth-child(even) td {
+  background: var(--kami-paper-raised) !important;
+}
+
+/* --- Layout 7: Typora Bear 熊掌笔记 (imageslr/typora-theme-bear) ---
+   Built-in Bear Warm Inset Code Box */
+html.ying-kami-markdown-enabled[data-kami-layout="bear"] {
+  --kami-mac-bg: #f7f5f2;
+  --kami-mac-bar: #f0ede7;
+  --kami-mac-border: #e6e1d8;
+  --kami-mac-divider: #e6e1d8;
+  --kami-mac-shadow: none;
+  --kami-mac-text: #2d2a26;
+  --kami-mac-muted: #847d73;
+  --kami-mac-lang-bg: rgba(45, 42, 38, 0.06);
+  --kami-mac-kw: #c0392b;
+  --kami-mac-str: #2e7d32;
+  --kami-mac-num: #d35400;
+  --kami-mac-fn: #2471a3;
+  --kami-mac-type: #7d3c98;
+  --kami-mac-radius: 8px;
+  --kami-mac-bar-h: 30px;
+  --kami-mac-title-pad: 14px;
+  --kami-mac-dots-display: none;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="bear"] .protyle-title {
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="bear"] .protyle-wysiwyg .h2 > div:first-child::before {
+  content: "# ";
+  color: var(--kami-accent);
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="bear"] .protyle-wysiwyg .h3 > div:first-child::before {
+  content: "## ";
+  color: var(--kami-accent);
+  font-size: 0.86em;
+  opacity: 0.58;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="bear"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.65rem 1.05rem;
+  border-left: 3px solid var(--kami-accent);
+  border-radius: 6px;
+  background: var(--kami-paper-raised);
+  color: var(--kami-warm);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="bear"] .protyle-wysiwyg span[data-type~="code"] {
+  background: var(--kami-paper-raised);
+  border: 1px solid var(--kami-rule);
+  color: var(--kami-accent-deep);
+}
+
+/* --- Layout 8: Typora Drake 极客黑框 (liangjingkanji/DrakeTyporaTheme, 3k+ ★) ---
+   Built-in JetBrains Darcula / Tokyo Night Matte Black macOS Window */
+html.ying-kami-markdown-enabled[data-kami-layout="drake"] {
+  --kami-mac-bg: #1a1b26;
+  --kami-mac-bar: #2d2d3a;
+  --kami-mac-border: rgba(255, 255, 255, 0.08);
+  --kami-mac-divider: rgba(255, 255, 255, 0.07);
+  --kami-mac-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  --kami-mac-text: #c0caf5;
+  --kami-mac-muted: #7882a6;
+  --kami-mac-kw: #bb9af7;
+  --kami-mac-str: #9ece6a;
+  --kami-mac-num: #ff9e64;
+  --kami-mac-fn: #7aa2f7;
+  --kami-mac-type: #e0af68;
+  --kami-mac-radius: 11px;
+  --kami-mac-bar-h: 36px;
+  --kami-mac-dots-display: block;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="drake"] .protyle-title {
+  padding-bottom: 0.72rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 2px solid var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="drake"] .protyle-wysiwyg .h2 {
+  padding: 0.2rem 0 0.25rem 0.75rem;
+  border-left: 5px solid var(--kami-accent);
+  font-size: 20.5px;
+  font-weight: 700;
+  color: var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="drake"] .protyle-wysiwyg .h3 {
+  display: inline-block;
+  border-bottom: 2px solid var(--kami-accent-border);
+  padding-bottom: 2px;
+  color: var(--kami-ink);
+  font-weight: 650;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="drake"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.78rem 1.15rem;
+  border-left: 4px solid var(--kami-accent);
+  border-radius: 4px;
+  background: var(--kami-paper-raised);
+  color: var(--kami-body-ink);
+}
+
+/* --- Layout 9: Typora Academic / LaTeX 顶刊论文 (Keldos-Li/typora-latex-theme) ---
+   Built-in Authentic LaTeX Listings Hairline Frame Code Block + Booktabs 3-Line Tables */
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] {
+  --kami-mac-bg: #fbfbf9;
+  --kami-mac-bar: #f4f4f0;
+  --kami-mac-border: #d8d8d0;
+  --kami-mac-divider: #e4e4dc;
+  --kami-mac-shadow: none;
+  --kami-mac-text: #1c1c1a;
+  --kami-mac-muted: #6e6e68;
+  --kami-mac-lang-bg: rgba(28, 28, 26, 0.05);
+  --kami-mac-kw: #1d4ed8;
+  --kami-mac-str: #166534;
+  --kami-mac-num: #9a3412;
+  --kami-mac-fn: #4338ca;
+  --kami-mac-type: #0f766e;
+  --kami-mac-radius: 3px;
+  --kami-mac-bar-h: 28px;
+  --kami-mac-title-pad: 12px;
+  --kami-mac-dots-display: none;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] .protyle-title {
+  text-align: center;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1.5px solid var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] .protyle-wysiwyg .h2 {
+  font-size: 19.5px;
+  font-weight: 700;
+  color: var(--kami-ink);
+  border-bottom: 1px solid var(--kami-rule-strong);
+  padding-bottom: 0.24rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.5rem 1.2rem;
+  border-left: 2px solid var(--kami-ink);
+  background: transparent;
+  color: var(--kami-warm);
+  font-style: italic;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] .protyle-wysiwyg table {
+  border-top: 2px solid var(--kami-ink);
+  border-bottom: 2px solid var(--kami-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] .protyle-wysiwyg thead th {
+  background: transparent !important;
+  border-bottom: 1px solid var(--kami-ink);
+  font-weight: 700;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="academic"] .protyle-wysiwyg td {
+  border-bottom: 0;
+}
+
+/* --- Layout 10: Typora Newsprint 报刊书纸 (Official Typora Editorial Classic) ---
+   Built-in Soft Warm Parchment Inset Code Box */
+html.ying-kami-markdown-enabled[data-kami-layout="newsprint"] {
+  --kami-mac-bg: #f5f2eb;
+  --kami-mac-bar: #ece8de;
+  --kami-mac-border: #ded8ca;
+  --kami-mac-divider: #e3ddd0;
+  --kami-mac-shadow: none;
+  --kami-mac-text: #2a2621;
+  --kami-mac-muted: #7c7468;
+  --kami-mac-lang-bg: rgba(42, 38, 33, 0.06);
+  --kami-mac-kw: #8f3a2b;
+  --kami-mac-str: #3b6b4c;
+  --kami-mac-num: #995c26;
+  --kami-mac-fn: #36577a;
+  --kami-mac-type: #694b7d;
+  --kami-mac-radius: 4px;
+  --kami-mac-bar-h: 28px;
+  --kami-mac-title-pad: 12px;
+  --kami-mac-dots-display: none;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="newsprint"] .protyle-title {
+  padding-bottom: 0.78rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 3px double var(--kami-rule-strong);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="newsprint"] .protyle-wysiwyg .h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--kami-ink);
+  border-bottom: 1px solid var(--kami-rule);
+  padding-bottom: 0.22rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="newsprint"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.45rem 1.15rem;
+  border-left: 3px solid var(--kami-rule-strong);
+  background: var(--kami-paper-raised);
+  color: var(--kami-warm);
+}
+
+/* --- Layout 11: Typora VLOOK 出版级文档 (MadMaxChow/VLOOK) ---
+   Built-in VLOOK Modern Graphite Code Window with Accent Top Stripe */
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] {
+  --kami-mac-bg: #22272e;
+  --kami-mac-bar: #2d333b;
+  --kami-mac-border: rgba(255, 255, 255, 0.09);
+  --kami-mac-divider: rgba(255, 255, 255, 0.08);
+  --kami-mac-text: #adbac7;
+  --kami-mac-muted: #768390;
+  --kami-mac-kw: #f47067;
+  --kami-mac-str: #96d0ff;
+  --kami-mac-num: #6cb6ff;
+  --kami-mac-fn: #dcbdfb;
+  --kami-mac-type: #f69d50;
+  --kami-mac-radius: 10px;
+  --kami-mac-bar-h: 34px;
+  --kami-mac-dots-display: block;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] .protyle-title {
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--kami-accent-border);
+  border-top: 4px solid var(--kami-accent);
+  background: var(--kami-paper-raised);
+  margin-bottom: 1.3rem;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] .protyle-wysiwyg .h2 {
+  padding: 0.28rem 0.85rem;
+  border-radius: 7px;
+  border-left: 4px solid var(--kami-accent);
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent-deep);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] .protyle-wysiwyg :is(.bq, blockquote) {
+  padding: 0.8rem 1.15rem;
+  border: 1px solid var(--kami-rule-strong);
+  border-top: 3px solid var(--kami-accent);
+  border-radius: 8px;
+  background: var(--kami-paper-raised);
+  color: var(--kami-body-ink);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] .protyle-wysiwyg table {
+  border: 1px solid var(--kami-rule-strong);
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] .protyle-wysiwyg thead th {
+  background: var(--kami-accent) !important;
+  color: #ffffff;
+  border-bottom: 0;
+}
+
+html.ying-kami-markdown-enabled[data-kami-layout="vlook"] .protyle-wysiwyg tbody tr:nth-child(even) td {
+  background: var(--kami-paper-raised) !important;
+}
+
+/* --- Layout 12: Claude 极简无装饰 (Authentic Anthropic Claude Desktop Stone Code Card) --- */
+html.ying-kami-markdown-enabled[data-kami-layout="claude"] {
+  --kami-mac-bg: #f5f4ef;
+  --kami-mac-bar: #ebe8df;
+  --kami-mac-border: #e3dfd4;
+  --kami-mac-divider: #e3dfd4;
+  --kami-mac-shadow: none;
+  --kami-mac-text: #1f1e1b;
+  --kami-mac-muted: #76746c;
+  --kami-mac-lang-bg: rgba(20, 20, 19, 0.06);
+  --kami-mac-kw: #b54d2b;
+  --kami-mac-str: #356947;
+  --kami-mac-num: #8c5832;
+  --kami-mac-fn: #2b5a84;
+  --kami-mac-type: #6941c6;
+  --kami-mac-radius: 12px;
+  --kami-mac-bar-h: 32px;
+  --kami-mac-title-pad: 14px;
+  --kami-mac-dots-display: none;
+}
+
+/* Ensure .protyle-action bar height always aligns with theme's --kami-mac-bar-h */
+html.ying-kami-markdown-enabled .protyle-wysiwyg .code-block > .protyle-action {
+  height: var(--kami-mac-bar-h, 36px) !important;
+  left: var(--kami-mac-title-pad, 74px) !important;
+}
+
+/* ==========================================================================
+   10. Built-in Style Picker Dialog Styles (Scoped to .ykmd-*)
+   ========================================================================== */
+.ykmd-panel {
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+
+.ykmd-sec-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--b3-theme-on-surface);
+  margin: 0 0 8px;
+}
+
+.ykmd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ykmd-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--b3-border-color);
+  background: var(--b3-theme-background);
+  color: var(--b3-theme-on-background);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s, background-color 0.14s;
+}
+
+.ykmd-opt:hover {
+  border-color: var(--kami-accent, #c96442);
+}
+
+.ykmd-opt.is-active {
+  border-color: var(--kami-accent, #c96442);
+  background: var(--kami-accent-soft, rgba(201, 100, 66, 0.09));
+}
+
+.ykmd-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+.ykmd-opt-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ykmd-opt-meta strong {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.ykmd-opt-meta small {
+  font-size: 11px;
+  color: var(--b3-theme-on-surface-light);
+  line-height: 1.35;
+}
+
+.ykmd-tip {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--b3-theme-on-surface-light);
 }
 
 @media screen and (max-width: 820px) {
-  html.ying-kami-markdown-enabled {
-    --kami-reading-inset: 32px;
+  html.ying-kami-markdown-enabled :is(.protyle-title, .protyle-wysiwyg, .b3-typography) {
+    font-size: 15.5px;
   }
 
-  html.ying-kami-markdown-enabled :is(.protyle-title, .protyle-wysiwyg, .b3-typography) {
-    font-size: 16px;
+  html.ying-kami-markdown-enabled .protyle-title__input {
+    font-size: 25px;
   }
 }
 

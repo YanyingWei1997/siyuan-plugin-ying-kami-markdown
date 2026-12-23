@@ -1,34 +1,38 @@
-# Kami Markdown 样式
+# Kami Markdown · 12 套 Typora 主题 (`siyuan-plugin-ying-kami-markdown`)
 
-本插件把本机 Typora 的 `kami-work-notes.css` 直接适配到思源 Markdown 所见即所得编辑区。原始 CSS 以只读参考副本保存在 `assets/kami-work-notes.typora.css`，其 SHA-256 为：
+[English](./README.md) | **简体中文**
 
-```text
-d66237ba0ef1aadbd1d0fb5a07dc822ffe6915145e074d3b3ac63461e2c5674c
-```
+专为 **思源笔记（SiYuan 3.7+）** 打造的 Markdown 正文排版增强插件：完整移植 **12 套经典 Typora 主题版式**、**13 套高级编辑部配色方案** 与 **8 套中英混排字体栈**，代码块（浅冰蓝 / 浅石 / GitHub / LaTeX / 深青 / 极客暗黑 macOS 窗口）**自动跟随所选 Typora 主题**，按 **`⌥⌘M`** 或点击右上角调色盘按钮即可零刷新切换。
 
-## 思源适配说明
+> 可与个人/科研主页工作台插件 [siyuan-theme (`siyuan-plugin-carrot-home`)](https://github.com/YanyingWei1997/siyuan-theme) 实时双向联动主题配色与排版偏好。
 
-Kami 原文件的纸面变量是 `#fff8ed`。按当前要求，思源正文纸面改为纯白 `#ffffff`，正文使用霞鹜文楷，标题字体、字号、字重、颜色、边线与间距则保持 Typora 原主题层级；链接、列表、标记、波浪下划线和 macOS 代码框继续沿用 Kami 结构。适配层另外消除了思源引用块自带的第二条竖线，并将表格黄色底改为白色与中性灰，以匹配思源的编辑器 DOM。红圈标注不映射到思源。
+![12 套经典 Typora 主题预览](./docs/screenshots/typora-themes-grid.png)
 
-插件不修改思源工具栏、侧栏、弹窗、设置页和窗口背景，应用外观保持官方 `daylight`。
+## 核心特性
 
-正文采用响应式宽栏：宽屏最大 `1180px`，窗口缩小时自动保留安全边距。行内代码使用无阴影的平面样式。
+- **12 套经典 Typora 主题版式（标题、引用、表格、代码框一体跟随）**：
+  - `Typora Lapis 青金石`（胶囊 H2 + 浅冰蓝代码框 + 学术格线表）
+  - `Typora Phycat 猫薄荷`（柔底划线 H2 + 深青 macOS 代码窗）
+  - `Typora OrangeHeart 暖橘志`（底线页签 H2 + 暖炭黑代码窗）
+  - `Typora Vue 清翠文档`（左竖线 H2 + 左彩条浅色代码框）
+  - `Typora Pie 派·书刊`（短横徽标 + 哑光黑代码窗）
+  - `Typora GitHub 官方`（原生极简底线标题 + 浅灰代码框）
+  - `Typora Bear 熊掌笔记`（轻盈 `#` 标记标题 + 暖纸内嵌代码框）
+  - `Typora Drake 极客黑框`（粗竖线 H2 + JetBrains 暗黑 macOS 代码窗）
+  - `Typora Academic / LaTeX`（居中论文标题 + 三线学术表 + LaTeX 代码框）
+  - `Typora Newsprint 报刊`（双线书刊标题 + 复古羊皮纸代码框）
+  - `Typora VLOOK 出版级`（顶部彩条标题卡 + 实底表头 + 石墨代码窗）
+  - `Claude 极简无装饰`（纯净留白排布 + Anthropic 浅石代码卡片）
+- **13 套克制配色**：Typora 青金石蓝、Claude Desktop、Claude 燕麦暖纸、松青素白、404 书斋青黛、Apple 极简琥珀、Notion 经典石墨、Linear 极简暮紫、飞书云文档、京都雾绿、玫瑰书笺、精装栗褐、瑞士顶刊。
+- **8 套中英书刊字体栈**：默认 `Claude 典雅书刊衬线`（Charter + 思源宋体 CN），同时提供 Claude 无衬线、东观标题 + 苹方、思源宋体全书刊、东观 + 华文中宋、东观 + 霞鹜文楷屏幕版、魁本楷 + 思源黑体、飞书无衬线（未安装字体自动优雅回退，不打包大体积字体文件）。
+- **克制无侵入**：不干扰第三方插件悬浮窗、右侧/左侧停靠面板及原生高对比度工具提示；保留原始 Kami Typora 参考样式副本（`assets/kami-work-notes.typora.css`）。
 
-标题严格复用 Typora 的混合字体层级：一级标题使用上图东观体，二级和四级标题使用汇迹正楷，三级标题使用演示魁本楷，五级和六级标题使用 Inter／苹方界面字体栈。思源根字号为 16px，而 Typora 标题以 17px 根字号计算，因此适配层使用等效像素值保持视觉尺寸一致。四级标题为常规字重并保留一像素浅竖线；五级和六级标题更小、更灰且不使用竖线。编辑纸面与打印导出背景均固定为纯白。
+## 安装与使用
 
-代码框保留 macOS 窗口结构，正文使用更大的 Maple Mono / SF Mono 字号与较高字重；Python、JSON 等语法高亮采用 Esther Design System 代码面板的紫、蓝、绿、橙色板。右上角常驻一键复制整段代码按钮，Markdown 代码围栏中的加粗、斜体、链接和行内代码标记保持清晰可读。
+1. 在思源笔记 **设置 → 集市 → 插件** 搜索 **`Kami Markdown`** 安装并启用；或从 [Releases](https://github.com/YanyingWei1997/siyuan-plugin-ying-kami-markdown/releases) 下载 `package.zip` 手动解压到 `data/plugins/siyuan-plugin-ying-kami-markdown/`。
+2. 启用后在任意文档按 **`⌥⌘M`**（或点击顶栏调色盘图标）打开样式面板，点击主题、配色或字体即实时生效。
+3. 关闭插件即可完整恢复思源默认 Markdown 样式，不修改任何笔记数据。
 
-行内公式不显示上下边线；独立公式在文档内自动连续编号，并把编号放在公式右侧。
+## 开源协议
 
-行内 Tag 使用浅蓝半透明胶囊背景、深蓝文字和细边框；悬停时轻微加深，不使用突兀白底。
-
-## 字体
-
-Markdown 正文使用霞鹜文楷，标题按上述 Typora 字体层级设置，代码使用 Maple Mono / SF Mono。字体文件不打包，缺失时按各级规则回退到霞鹜文楷或系统中文字体。
-
-## 自定义标记
-
-- 代码块自定义属性 `code-title=标题`：显示居中代码标题；语言类型仍在右下角。
-- 块属性 `decoration=blue-box`：使用 Kami 原版蓝框。
-
-关闭插件即可恢复思源原始 Markdown 样式，不改变笔记数据。
+[MIT License](./LICENSE)

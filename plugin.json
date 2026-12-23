@@ -2,17 +2,17 @@
   "name": "siyuan-plugin-ying-kami-markdown",
   "author": "YanyingWei1997",
   "url": "https://github.com/YanyingWei1997/siyuan-plugin-ying-kami-markdown",
-  "version": "0.1.12",
+  "version": "0.2.0",
   "minAppVersion": "3.7.0",
   "backends": ["all"],
   "frontends": ["all"],
   "disabledInPublish": false,
-  "displayName": {"default": "Kami Markdown", "zh-CN": "Kami Markdown 样式"},
+  "displayName": {"default": "Kami Markdown & Typora Themes", "zh-CN": "Kami Markdown · 12 套 Typora 主题"},
   "description": {
-    "default": "A Chinese-first SiYuan Markdown style with Typora-matched heading typography, LXGW WenKai body text, white paper, capsule tags and an Esther-inspired macOS code panel.",
-    "zh-CN": "中文优先的思源 Markdown 样式：匹配 Typora 的标题字体层级、霞鹜文楷正文、纯白纸面、胶囊 Tag 与 Esther 风格 macOS 代码框。"
+    "default": "12 classic Typora Markdown themes (Lapis, Phycat, OrangeHeart, Vue, Pie, GitHub, Bear, Drake, Academic, Newsprint, VLOOK, Claude) × 13 color palettes × 8 typography stacks for SiYuan, with theme-synced code blocks and quick ⌥⌘M switcher.",
+    "zh-CN": "为思源笔记带来 12 套经典 Typora Markdown 主题（Lapis / Phycat / OrangeHeart / Vue / Pie / GitHub / Bear / Drake / Academic / Newsprint / VLOOK / Claude）× 13 套配色 × 8 套书刊字体，代码框自动跟随主题，支持 ⌥⌘M 一键切换。"
   },
   "readme": {"default": "README.md", "zh-CN": "README.zh-CN.md"},
   "funding": {"custom": []},
-  "keywords": ["Markdown", "Kami", "Typora", "中文排版", "所见即所得", "macOS code block"]
+  "keywords": ["Markdown", "Typora", "Lapis", "Kami", "Claude", "中文排版", "所见即所得", "code block"]
 }
